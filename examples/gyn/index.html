@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>示例 · 分级练习</title>
+<style>body{max-width:40rem;margin:auto;padding:1rem;background:#f2f7f5;color:#1f3f3b;font:16px/1.6 system-ui}button,a{display:inline-block;font:inherit;color:#09675d;background:white;border:1px solid #c7d9d5;border-radius:9px;margin:.3rem .3rem .3rem 0;padding:.55rem .8rem}article{background:white;padding:1rem;border-radius:14px;margin:.6rem 0}img,input{max-width:100%}summary{color:#09675d}small{color:#4d6e68}</style></head>
+<body><main><div class="hero"><small>Review Gate · 合成资料</small><h1>分级练习</h1><a href="#tier-A">A 组</a><button data-act="run:A">练习 1</button><button data-act="more">练习 2</button><a href="#page-8">示意图</a></div>
+<div id="questions"></div><div class="zoom"></div><p><button id="backup">导出进度</button><label>导入进度 <input id="importer" type="file" accept=".json"></label></p><p role="status"></p><a href="read.html">打开静态阅读版</a></main>
+<script id="data" type="application/json">{"rev":"v1","q":{"Q001":{"a":"D","tier":"A","c":"01","g":"numbers","s":["cards"]},"Q002":{"a":"A","tier":"C","c":"11","g":"numbers","s":["cards"]}},"c":{"01":{},"11":{}},"g":{"numbers":{}},"s":{"cards":{"ids":["Q001","Q002"]}},"opt":{"Q001":"ABCD","Q002":"ABCD"}}</script>
+<script>
+'use strict';
+const Q=JSON.parse(document.querySelector('#data').textContent).q;
+const store='gyn.final.expanded.v1';
+const mem=clean(JSON.parse(localStorage.getItem(store)||'null'));
+function clean(x){return {q:{},g:{},...x}}
+function save(){localStorage.setItem(store,JSON.stringify(mem))}
+function choose(id,pick){mem.q[id]={...mem.q[id],pick};save()}
+function restore(x){if(!x.q||!x.g)throw Error('需要本科目的示例记录');Object.assign(mem,clean(x));localStorage.setItem(store,JSON.stringify(mem))}
+function snapshot(){return mem}
+window.gynPart=(rev,unit,kind,values)=>display(values);
+const units=["v1-a01","v1-c11"];
+const out=document.querySelector('[role=status]');
+function display(values){
+  const area=document.querySelector('#questions');area.innerHTML=Object.values(values).join('');
+  for(const b of area.querySelectorAll('button.opt')) b.onclick=()=>{
+    const row=b.closest('article'),id=row.id||row.dataset.q,answer=b.dataset.pick||b.dataset.o;
+    choose(id,answer);row.querySelector('details').open=true;
+    out.textContent=answer===Q[id].a?'答对了':'请看解析';
+  };
+}
+for(const b of document.querySelectorAll('[data-act]')) b.onclick=()=>{
+  const script=document.createElement('script');script.src='text/'+units[+(b.dataset.act==='more')]+'.js';
+  script.onload=()=>script.remove();document.head.append(script);
+};
+function draw(){if(location.hash==='#page-8'){
+  const image=new Image();image.src='pages/cards.webp';image.alt='示例排列';document.querySelector('.zoom').replaceChildren(image);
+}}
+addEventListener('hashchange',draw);draw();
+document.querySelector('#backup').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+  a.download='example-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+document.querySelector('input').onchange=async e=>{
+  try{const file=e.target.files[0];if(file&&confirm('用这个文件替换当前示例进度？')){restore(JSON.parse(await file.text()));out.textContent='已恢复'}}
+  catch{out.textContent='文件格式或科目不符'}
+};
+</script></body></html>

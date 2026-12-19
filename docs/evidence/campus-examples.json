@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-19T01:25:56.181Z",
+  "mode": "local, sequential, in-memory PostgreSQL, single loopback IP",
+  "remoteRequests": 0,
+  "people": 300,
+  "uniqueCodes": 600,
+  "activations": 600,
+  "returnPages": 600,
+  "subjects": {
+    "gyn": {
+      "codes": 300,
+      "anonymousDenied": true,
+      "crossSubjectDenied": true,
+      "browserSlots": 3,
+      "fourthDenied": true,
+      "swaps": 2,
+      "thirdSwapDenied": true,
+      "revocationDenied": true
+    },
+    "im": {
+      "codes": 300,
+      "anonymousDenied": true,
+      "crossSubjectDenied": true,
+      "browserSlots": 3,
+      "fourthDenied": true,
+      "swaps": 2,
+      "thirdSwapDenied": true,
+      "revocationDenied": true
+    }
+  },
+  "books": {
+    "gyn": {
+      "version": "d848929ebfbec0861d1480a5760cff86079bda04ad06ab53f31fa8296649d101",
+      "questions": 2
+    },
+    "im": {
+      "version": "5c77d4a195e6a64cf4eb9ce10e9cc0758f90cbf9c30400c2b05315be126b6038",
+      "questions": 2
+    }
+  },
+  "wrongCode37thDenied": true,
+  "otherValidCodeAllowed": true
+}

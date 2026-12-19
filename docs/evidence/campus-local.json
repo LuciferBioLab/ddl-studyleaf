@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-19T01:19:12.336Z",
+  "mode": "local, sequential, in-memory PostgreSQL, single loopback IP",
+  "remoteRequests": 0,
+  "people": 300,
+  "uniqueCodes": 600,
+  "activations": 600,
+  "returnPages": 600,
+  "subjects": {
+    "gyn": {
+      "codes": 300,
+      "anonymousDenied": true,
+      "crossSubjectDenied": true,
+      "browserSlots": 3,
+      "fourthDenied": true,
+      "swaps": 2,
+      "thirdSwapDenied": true,
+      "revocationDenied": true
+    },
+    "im": {
+      "codes": 300,
+      "anonymousDenied": true,
+      "crossSubjectDenied": true,
+      "browserSlots": 3,
+      "fourthDenied": true,
+      "swaps": 2,
+      "thirdSwapDenied": true,
+      "revocationDenied": true
+    }
+  },
+  "books": {},
+  "wrongCode37thDenied": true,
+  "otherValidCodeAllowed": true
+}

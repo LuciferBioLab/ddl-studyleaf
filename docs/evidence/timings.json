@@ -1,0 +1,311 @@
+{
+  "desktopChrome": {
+    "before": {
+      "readyMs": [
+        296,
+        32,
+        32,
+        33,
+        33
+      ],
+      "openMs": [
+        152,
+        50,
+        54,
+        58,
+        52
+      ],
+      "answerMs": [
+        147,
+        14,
+        15,
+        15,
+        16
+      ]
+    },
+    "cloud": {
+      "readyMs": [
+        130,
+        173,
+        165,
+        142,
+        123
+      ],
+      "openMs": [
+        255,
+        148,
+        147,
+        256,
+        154
+      ],
+      "answerMs": [
+        98,
+        19,
+        19,
+        18,
+        14
+      ],
+      "activationMs": [
+        453,
+        316,
+        635,
+        335,
+        275
+      ],
+      "noCallsOnLoadedActions": true,
+      "idle31minSimulated": true,
+      "authPostsInStudy": 0,
+      "searchMs": 234,
+      "image": true,
+      "favorite": true,
+      "search": true,
+      "wrong": true,
+      "persisted": true
+    },
+    "after": {
+      "readyMs": [
+        227,
+        251,
+        222,
+        844,
+        255
+      ],
+      "openMs": [
+        883,
+        263,
+        247,
+        242,
+        257
+      ],
+      "answerMs": [
+        54,
+        17,
+        14,
+        13,
+        16
+      ],
+      "activationMs": [
+        1229,
+        357,
+        334,
+        290,
+        347
+      ],
+      "noCallsOnLoadedActions": true,
+      "idle31minSimulated": true,
+      "authPostsInStudy": 0,
+      "searchMs": 838,
+      "image": true,
+      "favorite": true,
+      "search": true,
+      "wrong": true,
+      "persisted": true
+    }
+  },
+  "tabletWebKitSimulation": {
+    "before": {
+      "readyMs": [
+        379,
+        36,
+        43,
+        40,
+        37
+      ],
+      "openMs": [
+        285,
+        285,
+        255,
+        266,
+        255
+      ],
+      "answerMs": [
+        123,
+        121,
+        125,
+        124,
+        122
+      ]
+    },
+    "cloud": {
+      "readyMs": [
+        140,
+        160,
+        161,
+        165,
+        161
+      ],
+      "openMs": [
+        353,
+        384,
+        392,
+        380,
+        349
+      ],
+      "answerMs": [
+        133,
+        142,
+        136,
+        114,
+        126
+      ],
+      "activationMs": [
+        471,
+        435,
+        434,
+        1014,
+        421
+      ],
+      "noCallsOnLoadedActions": true,
+      "idle31minSimulated": true,
+      "authPostsInStudy": 0,
+      "searchMs": 431,
+      "image": true,
+      "favorite": true,
+      "search": true,
+      "wrong": true,
+      "persisted": true
+    },
+    "after": {
+      "readyMs": [
+        532,
+        531,
+        535,
+        542,
+        525
+      ],
+      "openMs": [
+        349,
+        368,
+        366,
+        352,
+        355
+      ],
+      "answerMs": [
+        137,
+        144,
+        127,
+        128,
+        139
+      ],
+      "activationMs": [
+        457,
+        432,
+        481,
+        438,
+        435
+      ],
+      "noCallsOnLoadedActions": true,
+      "idle31minSimulated": true,
+      "authPostsInStudy": 0,
+      "searchMs": 438,
+      "image": true,
+      "favorite": true,
+      "search": true,
+      "wrong": true,
+      "persisted": true
+    }
+  },
+  "androidWeChatUASimulation": {
+    "before": {
+      "readyMs": [
+        298,
+        35,
+        32,
+        33,
+        30
+      ],
+      "openMs": [
+        222,
+        52,
+        50,
+        48,
+        51
+      ],
+      "answerMs": [
+        59,
+        20,
+        20,
+        18,
+        19
+      ]
+    },
+    "cloud": {
+      "readyMs": [
+        133,
+        141,
+        127,
+        131,
+        135
+      ],
+      "openMs": [
+        160,
+        132,
+        126,
+        139,
+        129
+      ],
+      "answerMs": [
+        56,
+        16,
+        17,
+        14,
+        15
+      ],
+      "activationMs": [
+        387,
+        345,
+        292,
+        288,
+        280
+      ],
+      "noCallsOnLoadedActions": true,
+      "idle31minSimulated": true,
+      "authPostsInStudy": 0,
+      "searchMs": 230,
+      "image": true,
+      "favorite": true,
+      "search": true,
+      "wrong": true,
+      "persisted": true
+    },
+    "after": {
+      "readyMs": [
+        223,
+        230,
+        227,
+        213,
+        217
+      ],
+      "openMs": [
+        253,
+        200,
+        251,
+        190,
+        242
+      ],
+      "answerMs": [
+        60,
+        17,
+        14,
+        16,
+        15
+      ],
+      "activationMs": [
+        348,
+        319,
+        329,
+        355,
+        276
+      ],
+      "noCallsOnLoadedActions": true,
+      "idle31minSimulated": true,
+      "authPostsInStudy": 0,
+      "searchMs": 227,
+      "image": true,
+      "favorite": true,
+      "search": true,
+      "wrong": true,
+      "persisted": true
+    }
+  }
+}

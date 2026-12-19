@@ -1,0 +1,66 @@
+{
+  "gyn": {
+    "entry": {
+      "backupIntegrity": true,
+      "filesInBackup": 555,
+      "cloudQuestions": 1674,
+      "writes": 1,
+      "sameResourceAndURL": true,
+      "homeStatus": 200,
+      "activationStatus": 401,
+      "entrySubjectMatched": true,
+      "oldSampleHttpCodes": [
+        404,
+        404,
+        404
+      ],
+      "bodyMatchesPackage": true
+    },
+    "cloudSample": {
+      "anonymous": 401,
+      "questions": 1674,
+      "slots": 3,
+      "credentialDays": 365,
+      "activation": 200,
+      "activationPlusHomeMs": 1001,
+      "returnStatus": 200,
+      "returnMs": 161,
+      "afterRevocation": 401
+    }
+  },
+  "im": {
+    "entry": {
+      "backupIntegrity": true,
+      "filesInBackup": 211,
+      "cloudQuestions": 305,
+      "writes": 1,
+      "sameResourceAndURL": true,
+      "homeStatus": 200,
+      "activationStatus": 401,
+      "entrySubjectMatched": true,
+      "oldSampleHttpCodes": [
+        404,
+        404,
+        404
+      ],
+      "bodyMatchesPackage": true
+    },
+    "cloudSample": {
+      "anonymous": 401,
+      "questions": 305,
+      "slots": 3,
+      "credentialDays": 365,
+      "activation": 200,
+      "activationPlusHomeMs": 673,
+      "returnStatus": 200,
+      "returnMs": 98,
+      "afterRevocation": 401
+    }
+  },
+  "checks": {
+    "oldGrantsAndSessionsUnchanged": true,
+    "oldBookVersionsUnchanged": true,
+    "temporaryCodesRevoked": 2,
+    "privateBucket": true
+  }
+}
