@@ -19,6 +19,15 @@ async function check(engine, width) {
     });
     await p.clock.setFixedTime(new Date('2026-05-20T06:00:00Z'));
     await p.goto(url);
+    await p.locator('#cover').evaluate(el => el.decode());
+    assert.ok(await p.locator('#cover').isVisible());
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    if (process.argv[2]) await p.screenshot({path:path.join(process.argv[2],'home-'+width+'.png'),fullPage:true});
+    await p.click('#toggleCover');
+    assert.ok(await p.locator('#cover').isHidden());
+    await p.click('#toggleCover');
+    assert.ok(await p.locator('#cover').isVisible());
+    await p.click('#toggleCover');
     const text = s => p.locator(s).innerText();
     const pick = i => p.locator('#choices button').nth(i).click();
     await p.fill('#exam','2026-05-23');

@@ -1,4 +1,8 @@
-# DDL StudyLeaf · 把期末复习做成一张 HTML 网页
+<p align="center">
+  <img src="docs/images/ddl-studyleaf.webp" alt="DDL StudyLeaf · 把期末复习做成一张 HTML 网页" width="100%" />
+</p>
+
+# DDL StudyLeaf · HTML 期末复习手册
 
 **[七天复习计划](docs/study.md) · [从零写一张复习卡](docs/html.md) · [部署到网页](docs/publish.md) · [原项目复盘](docs/retrospective.md) · [来源与改动](docs/source.md)**
 
