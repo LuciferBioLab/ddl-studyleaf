@@ -1,4 +1,4 @@
-name: Offline checks
+name: 本机逻辑与资料检查
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

@@ -26,7 +26,7 @@ npx playwright install chromium webkit
 | `python -B tests/entry_progress.py` | 两科 × 两种浏览器 | 两个合成包共 20 个受保护文件，分别检查匿名、跨科、授权；4 组旧进度导出、新页导入、关闭重访、改 HTML、回滚 |
 | `python -B tools/compare.py` | 输出 9 行历史中位数 | 只读脱敏数据，不联网、不跑压测 |
 
-本次使用 Windows，Node 24.x、Python 3.14、Chrome 与 Playwright WebKit。`npm test` 会故意模拟依赖失败；日志中可能出现 `dependency failure`，看测试结尾失败计数与退出码判断。浏览器启动异常时先核对安装位置、可执行文件和本机可用资源，不要把测试失败当成功。GitHub 工作流只包含不依赖浏览器的子集，未在远端运行，也没有任何部署步骤。
+原始快照使用 Windows，Node 24.x、Python 3.14、Chrome 与 Playwright WebKit。`npm test` 会故意模拟依赖失败；日志中可能出现 `dependency failure`，看测试结尾失败计数与退出码判断。浏览器启动异常时先核对安装位置、可执行文件和本机可用资源，不要把测试失败当成功。常规检查工作流只包含不依赖浏览器的子集。新增的[公开自习室发布](publish.md)为独立手动任务。新增页面用 `npm run test:study` 验证。
 
 ### 判断测试适用范围
 
