@@ -47,3 +47,8 @@ test-results/
 .idea/
 .DS_Store
 Thumbs.db
+
+# 个人学习进度
+期末复习记录*.json
+example-progress*.json
+_site/

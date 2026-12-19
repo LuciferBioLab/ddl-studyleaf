@@ -2,13 +2,14 @@
   "name": "review-gate",
   "version": "0.1.0",
   "private": true,
-  "description": "Code-gated static study pages with per-subject access and independent releases",
+  "description": "DDL StudyLeaf · 交互式 HTML 期末复习页与分科授权教学项目",
   "license": "MIT",
   "engines": {"node": ">=24.11.0"},
   "scripts": {
     "start": "node demo/server.cjs",
     "test": "node --test tests/core.test.js tests/csv.test.js tests/server.test.js tests/demo.test.js",
     "test:campus": "node tests/campus.cjs",
+    "test:study": "node tests/study.cjs",
     "test:ui": "node tests/activation-ui.cjs && node tests/admin-slots.cjs && node tests/demo-browser.cjs"
   },
   "devDependencies": {
