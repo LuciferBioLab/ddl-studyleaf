@@ -47,6 +47,16 @@ git show v0.1.0:README.md
 
 本次在 Linux、Node.js 24 与 Python 3.12 环境复核。校园网实验每组按顺序完成 600 次激活与 600 次复访，无法据此推算峰值并发。桌面和手机宽度在 Chromium 与 WebKit 中模拟。上线前仍需在实际设备、网络和域名上检查。
 
+## 怎样生成离线图文手册
+
+在项目根目录安装好 Python 3.12 以上版本和 Pandoc 3 后运行下方命令。只阅读手册时，直接用浏览器打开源码包里的 `docs/DDL-StudyLeaf-Guide.html` 即可。
+
+```sh
+python -B tools/build_guide.py
+```
+
+[生成脚本](../tools/build_guide.py)按目录顺序读取 16 份中文文档，转换标题、表格和代码块，再把封面、截图和自习室文件嵌进同一份 HTML。离线版把流程图改为文字说明，保留仓库版中的源码路径。重新生成会覆盖手册，修改内容请从对应的 Markdown 文件入手。
+
 ## 外部资料
 
 - [网页本地存储的行为与限制](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage)，尤其是本地文件地址的差异。

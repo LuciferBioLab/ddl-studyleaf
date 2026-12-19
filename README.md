@@ -4,6 +4,10 @@
 
 # DDL StudyLeaf · HTML 期末复习手册
 
+把考试日期、每日计划、答题解析和错题重练放进一个 HTML 文件。下载后用浏览器打开，离线也能学。
+
+[**下载完整项目**](https://github.com/LuciferBioLab/ddl-studyleaf/archive/refs/heads/main.zip)　·　[**查看单页自习室源码**](study/index.html)　·　[**获取 16 章离线图文手册**](docs/DDL-StudyLeaf-Guide.html)
+
 **[七天复习计划](docs/study.md) · [从零写一张复习卡](docs/html.md) · [部署到网页](docs/publish.md) · [原项目复盘](docs/retrospective.md) · [来源与改动](docs/source.md)**
 
 假设周五考试，今天是周二。你有六道题还没练，每天先做两道。第一题平均数算对了，却漏看「尽量少受极端值影响」。点下选项，页面就会解释为什么应该用中位数，并把这道题排进下一轮。
