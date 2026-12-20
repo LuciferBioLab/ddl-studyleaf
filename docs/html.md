@@ -1,6 +1,6 @@
 # 把一段笔记做成可交互的 HTML 复习页
 
-[首页](../README.md) · [学习方法](study.md) · [完整单文件](../study/index.html) · [发布与部署](publish.md)
+[首页](../README.md) · [学习方法](study.md) · [完整单文件](../apps/study/index.html) · [发布与部署](publish.md)
 
 笔记里写着「极端值对平均数影响较大」。如果页面一打开就显示这句话，你无法判断自己是否能独立选对。把结论换成一道选择题，先让读者提交判断，再解释原因。下一次打开时，网页还可以用上一次的选择来安排重练。
 
@@ -48,7 +48,7 @@ HTML 把问题、按钮和反馈放在一起。CSS 负责行宽、字号和触�
 
 ## 二、把自己的第一题加到完整页面
 
-复制 [study/index.html](../study/index.html) 到私人目录，先原样打开一次。用文本编辑器搜索 `const cards = [`，在数组结尾的 `];` 之前插入下面的对象。记得先在上一题的 `}` 后加英文逗号。
+复制 [apps/study/index.html](../apps/study/index.html) 到私人目录，先原样打开一次。用文本编辑器搜索 `const cards = [`，在数组结尾的 `];` 之前插入下面的对象。记得先在上一题的 `}` 后加英文逗号。
 
 ```js
 {
@@ -70,7 +70,7 @@ HTML 把问题、按钮和反馈放在一起。CSS 负责行宽、字号和触�
 
 ## 三、从答题记录计算复习量
 
-[源码](../study/index.html) 中的 `choose` 固定首次选择、更新最近一次选项，`stats` 在每次保存后重算计划。以 S01 第一次选错、第二次选对但仍想再练为例，导出的文件可以这样读。
+[源码](../apps/study/index.html) 中的 `choose` 固定首次选择、更新最近一次选项，`stats` 在每次保存后重算计划。以 S01 第一次选错、第二次选对但仍想再练为例，导出的文件可以这样读。
 
 ```json
 {
@@ -111,7 +111,7 @@ npx playwright install chromium webkit
 npm run test:study
 ```
 
-[浏览器测试](../tests/study.cjs) 以本机拦截方式提供 HTML，固定日期，用桌面宽度和手机宽度验证。外部请求或脚本异常都会让测试失败。它没有覆盖每种浏览器对本地文件存储的处理。
+[浏览器测试](../tests/browser/study.cjs) 以本机拦截方式提供 HTML，固定日期，用桌面宽度和手机宽度验证。外部请求或脚本异常都会让测试失败。它没有覆盖每种浏览器对本地文件存储的处理。
 
 ## 五、什么时候需要后端
 
@@ -119,9 +119,9 @@ npm run test:study
 
 | 层次 | 从哪里开始 | 保存什么 |
 |---|---|---|
-| 独立自习室 | [单文件源码](../study/index.html) | 本机日期、首次与最近答案、标记、练习次数 |
-| 最小授权演示 | [内科页面](../fixtures/im/index.html) 与[作答脚本](../fixtures/im/text/1.js) | 本机的一次选择，授权由临时数据库管理 |
-| 分章课程 | [示例首页](../examples/im/index.html) 与[章节分片](../examples/im/text/1.js) | 原课程自己的导入、导出格式和永久题号 |
-| 服务端 | [请求处理](../functions/review-lab/index.js) 与[数据库函数](../db/02-api.sql) | 授权、绑定、使用状态和版本信息 |
+| 独立自习室 | [单文件源码](../apps/study/index.html) | 本机日期、首次与最近答案、标记、练习次数 |
+| 最小授权演示 | [内科页面](../examples/fixtures/im/index.html) 与[作答脚本](../examples/fixtures/im/text/1.js) | 本机的一次选择，授权由临时数据库管理 |
+| 分章课程 | [示例首页](../examples/courses/im/index.html) 与[章节分片](../examples/courses/im/text/1.js) | 原课程自己的导入、导出格式和永久题号 |
+| 服务端 | [请求处理](../backend/functions/review-lab/index.js) 与[数据库函数](../backend/database/02-api.sql) | 授权、绑定、使用状态和版本信息 |
 
 这些示例各自独立。不要把单文件直接塞进原课程导入器。要把新课接入授权服务，先确定题号、分片和导出格式，再按[课程适配指南](materials.md)建立映射、检查关系、演练迁移。

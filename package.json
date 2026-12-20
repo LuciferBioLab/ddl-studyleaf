@@ -4,16 +4,22 @@
   "private": true,
   "description": "DDL StudyLeaf · 交互式 HTML 期末复习页与分科授权教学项目",
   "license": "MIT",
-  "engines": {"node": ">=24.11.0"},
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "scripts": {
-    "start": "node demo/server.cjs",
-    "test": "node --test tests/core.test.js tests/csv.test.js tests/server.test.js tests/demo.test.js",
-    "test:campus": "node tests/campus.cjs",
-    "test:study": "node tests/study.cjs",
-    "test:ui": "node tests/activation-ui.cjs && node tests/admin-slots.cjs && node tests/demo-browser.cjs"
+    "start": "node apps/demo/server.cjs",
+    "test": "node --test tests/unit/core.test.js tests/unit/csv.test.js tests/unit/server.test.js tests/unit/demo.test.js",
+    "test:campus": "node tests/integration/campus.cjs",
+    "test:study": "node tests/browser/study.cjs",
+    "test:ui": "node tests/browser/activation-ui.cjs && node tests/browser/admin-slots.cjs && node tests/browser/demo-browser.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
     "playwright": "1.62.1"
+  },
+  "dependencies": {
+    "highlight.js": "11.13.0",
+    "markdown-it": "15.1.1"
   }
 }

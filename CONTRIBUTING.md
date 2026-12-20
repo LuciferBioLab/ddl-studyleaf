@@ -8,4 +8,4 @@
 4. 提交前审查 `git diff --cached --stat`、`git diff --cached` 和所有图片。不要包含临时包、日志、本机配置、真实域名或步骤中生成的口令。
 5. 在 PR 中说明已验证环境、未验证项和出现问题时的回退方法。仓库不会自动部署，也不要在 CI 里配置生产密钥。
 
-文件使用 UTF-8。除 `.cmd` 使用 CRLF 外，文本使用 LF。`scf_bootstrap` 在类 Unix 平台保留可执行位。修改 `fixtures/` 的字节后必须同步检查 `functions/review-lab/manifest.json` 中的 SHA-256；不要用云端上传操作来刷新本机散列。发布快照内的 `SHA256SUMS` 不属于日常代码变更，需在新版本打包时重新生成。
+文件使用 UTF-8。除 `.cmd` 使用 CRLF 外，文本使用 LF。`scf_bootstrap` 在类 Unix 平台保留可执行位。修改 `examples/fixtures/` 的字节后必须同步检查 `backend/functions/review-lab/manifest.json` 中的 SHA-256；不要用云端上传操作来刷新本机散列。发布快照内的 `SHA256SUMS` 不属于日常代码变更，需在新版本打包时重新生成。

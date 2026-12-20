@@ -52,3 +52,6 @@ Thumbs.db
 期末复习记录*.json
 example-progress*.json
 _site/
+
+dist/
+
