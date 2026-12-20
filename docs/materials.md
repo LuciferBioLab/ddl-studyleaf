@@ -6,31 +6,31 @@
 
 | 文件 | 用途 | 能上传到公开静态托管吗？ |
 |---|---|---|
-| `tools/build_entry.py` 生成的 `*-entry.zip` | `index.html` 一份，只有明确的同窗口链接和旧进度导出 | 核对目标、归属、平台许可和内容后，才可作为公开入口；默认网址不可用 |
-| `examples/im/`、`examples/gyn/` 或自己按同一格式制作的 ZIP | 原格式课程，含题目、解析、图片和索引 | 仓库示例是合成数据；自己的受保护内容**不能**公开上传 |
+| `deploy/oray/build_entry.py` 生成的 `*-entry.zip` | `index.html` 一份，只有明确的同窗口链接和旧进度导出 | 核对目标、归属、平台许可和内容后，才可作为公开入口；默认网址不可用 |
+| `examples/courses/im/`、`examples/courses/gyn/` 或自己按同一格式制作的 ZIP | 原格式课程，含题目、解析、图片和索引 | 仓库示例是合成数据；自己的受保护内容**不能**公开上传 |
 | `.private/versions/` 下的快照或导出的 `.rlb` | 分别用于资料回滚和授权恢复 | **不能**。都含私有信息，且不是同一种备份 |
 
-`fixtures/` 是给 `npm start` 使用的最小演示，和下面两种导入格式不同。不要拿最小示例做正式资料更新。`npm start` 不会读取你配置的云端版本。
+`examples/fixtures/` 是给 `npm start` 使用的最小演示，和下面两种导入格式不同。不要拿最小示例做正式资料更新。`npm start` 不会读取你配置的云端版本。
 
 ## 完全离线的演练
 
 在已安装依赖的环境中执行（首次安装见[测试文档](testing.md)）：
 
 ```sh
-python -B tools/samples.py
-python -B tools/source_check.py
-python -B tools/materials.py
-python -B tests/entry_progress.py
-python -B tests/campus_examples.py
+python -B -m tools.materials.samples
+python -B -m tools.materials.source_check
+python -B -m tools.materials.materials
+python -B -m tests.browser.entry_progress
+python -B -m tests.integration.campus_examples
 ```
 
 前三条分别生成合成 ZIP、检查源包、生成内存文件清单，不执行云操作。后两条分别跑两种浏览器中的进度迁移与 HTML 回滚、在真实 SQL 逻辑下加载两份有版本号的示例首页。合成归档位于 `.private/synthetic/`。`examples` 只用作公开样本，不要将真实教材覆盖进版本库。
 
-要理解修改如何被拒绝，先看 [测试中的改题示范](../tests/test_course.py)：保留 `Q001` 修正答案，同时修改正文答案行；移除 `Q002`，新增内容不同的 `Q003`，同步修改索引、知识点、来源和插图。断言旧题号已退休、修答案未改变题目身份。所有改动仅作用于内存副本。
+要理解修改如何被拒绝，先看 [测试中的改题示范](../tests/unit/test_course.py)：保留 `Q001` 修正答案，同时修改正文答案行；移除 `Q002`，新增内容不同的 `Q003`，同步修改索引、知识点、来源和插图。断言旧题号已退休、修答案未改变题目身份。所有改动仅作用于内存副本。
 
 ## 输入约定与适配边界
 
-每科的原包根目录直接放 `index.html`、`text/` 和 `pages/`。目录中允许存在旧版 `read.html`，但从发布物中剔除。不要给 ZIP 再套一层目录。受保护文件使用受限的小写路径，不得包含任意外链、隐藏文件或链接目录。常规候选包最多 3,000 份文件、总解压大小不超过 300 MiB，单图像素数量有上限。检查逻辑见 [course.py](../tools/course.py) 和 [source_check.py](../tools/source_check.py)。
+每科的原包根目录直接放 `index.html`、`text/` 和 `pages/`。目录中允许存在旧版 `read.html`，但从发布物中剔除。不要给 ZIP 再套一层目录。受保护文件使用受限的小写路径，不得包含任意外链、隐藏文件或链接目录。常规候选包最多 3,000 份文件、总解压大小不超过 300 MiB，单图像素数量有上限。检查逻辑见 [course.py](../tools/materials/course.py) 和 [source_check.py](../tools/materials/source_check.py)。
 
 | 适配点 | `im` 内科学 | `gyn` 妇产科学 |
 |---|---|---|
@@ -38,7 +38,7 @@ python -B tests/campus_examples.py
 | 分片 | `text/1.js` 等，`window.imStudyUnit(单元名, 数据)` | `text/v1-a01.js` 等，`window.gynPart(版本, 单元名, 种类, 数据)` |
 | 进度键 | `im-final-ipad-v1` | `gyn.final.expanded.v1` |
 | 导出格式 | `course: im-final-ipad` 与 `data` 组成的对象 | 原始的 `q`、`g` 等字段对象 |
-| 参照样例 | [内科首页](../examples/im/index.html) · [章节](../examples/im/text/1.js) | [妇产科首页](../examples/gyn/index.html) · [章节](../examples/gyn/text/v1-a01.js) |
+| 参照样例 | [内科首页](../examples/courses/im/index.html) · [章节](../examples/courses/im/text/1.js) | [妇产科首页](../examples/courses/gyn/index.html) · [章节](../examples/courses/gyn/text/v1-a01.js) |
 
 首屏中 `id="data"` 的 JSON 与唯一的应用脚本分开，单元脚本必须是规定的回调加严格 JSON。适配器需要识别既有存储键、导出标记、读写位置、题目与章节关系、图片引用以及答案行。它会拒绝清除存储、重复题号、异常脚本和部分疑似重编号。**这些规则校验格式，不负责安全审计任意 JavaScript。只接收自己有权使用且审阅过的内容。**
 
@@ -53,14 +53,14 @@ python -B tests/campus_examples.py
 
 **以下操作不是本机演示**。仅用于已独立部署、备份且明确授权写入的测试环境。未设置目标或环境检查失败时，不要删除保护条件。先在独立环境用合成数据练习；新内科库有一次显式初始化保护，见[部署文档](deployment.md)。
 
-1. 运行「更新复习资料.cmd」，选择一个科目。只有修改首页、且当前已有完整配套版本时才选单 HTML。改章节、搜索、答案、插图或首次导入，选完整目录或原格式 ZIP。
+1. 运行「deploy/windows/更新复习资料.cmd」，选择一个科目。只有修改首页、且当前已有完整配套版本时才选单 HTML。改章节、搜索、答案、插图或首次导入，选完整目录或原格式 ZIP。
 2. 看到摘要后核对科目、版本前缀、文件数、增删题数。数量异常就取消。确认后，本机测试先运行，浏览器依赖缺少会阻止发布。
-3. [发布器](../tools/publish.py) 核对当前版本并保留可校验快照。根据文件摘要复用上一版已有对象；写入变更对象，回读比对并上传新清单。每份对象按摘要寻址，冲突时不能盲信上传成功。
+3. [发布器](../tools/materials/publish.py) 核对当前版本并保留可校验快照。根据文件摘要复用上一版已有对象；写入变更对象，回读比对并上传新清单。每份对象按摘要寻址，冲突时不能盲信上传成功。
 4. 先验证私有桶及若干匿名拒绝样本，再在数据库事务内锁定该科，检查旧指针没有被其他发布者改过，然后切换。随后通过管理端 `probe` 读取首页、一个脚本和一张插图，并复查匿名访问。它不是每位学生的完整浏览器体验测试。
 5. 下次打开页面读取新版本。仍打开的页面，在旧版本仍为 `available` 且用户有权的前提下按旧版本路径取配套资源。不要立即清理上一版。
 6. 切换后若验证失败，且指针仍是本次新版本，工具尝试恢复旧指针，记录结果。若网络中断、数据库不可用、进程突然退出或发生并发发布，需人工核对，不能假定总会自动恢复。切换前失败不会发布候选版本，但私有存储中可能留有尚未引用的对象。
 
-人工回滚使用「回滚复习资料.cmd」，选择科目和历史版本，核对后确认。只改变该科指针，不恢复授权库、不撤销学生的答题。**若错误版本本身含不应继续提供的材料，普通切换未必禁止对旧版本的读取。需另行审核、下线对应版本，并验证既有路径。**
+人工回滚使用「deploy/windows/回滚复习资料.cmd」，选择科目和历史版本，核对后确认。只改变该科指针，不恢复授权库、不撤销学生的答题。**若错误版本本身含不应继续提供的材料，普通切换未必禁止对旧版本的读取。需另行审核、下线对应版本，并验证既有路径。**
 
 - 本机版本：`.private/versions/<环境>/<科目>/<版本>.zip` 与同名 `.json`。
 - 切换记录：`.private/reports/`；切换前就失败的场景可能没有报告。
@@ -68,6 +68,6 @@ python -B tests/campus_examples.py
 
 ## 加一门新课需要做什么？
 
-一个新的静态分享地址不能证明资料格式、所有权或备份可用。先拿到有权使用的原始目录，在离线环境盘点。`tools/subjects.py` 可以为新科目定义唯一代码、名称、入口、布局、存储键及导出标记；`render_entry` 可以离线预览。**登记一个名字不会自动让服务端接受新科目。**
+一个新的静态分享地址不能证明资料格式、所有权或备份可用。先拿到有权使用的原始目录，在离线环境盘点。`tools/shared/subjects.py` 可以为新科目定义唯一代码、名称、入口、布局、存储键及导出标记；`render_entry` 可以离线预览。**登记一个名字不会自动让服务端接受新科目。**
 
 实际扩科时，还需同时检查 `core.js` 路径和授权白名单、`index.js` 分科路由和管理验证、`sessions.js` 兼容逻辑、两端表单与 CSV、授权和版本表的 SQL 约束与函数、`course.py` 的布局分支、入口模板以及回归测试。新增数据库约束用单独迁移，不重跑初始建库。先通过匿名、跨科、换绑、旧进度及回滚测试，再接入入口。

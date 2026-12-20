@@ -23,4 +23,4 @@
 
 ## 证据可追溯性
 
-`docs/evidence/timings.json` 与 `cutover.json` 是固定字段的历史摘录；`campus-local.json` 与 `campus-examples.json` 来自本机公开代码的新实验。两份实验的随机激活码、口令、设备标记和请求头均不出现在报告里。公开的版本摘要仅由合成示例生成。归档内如含 `SHA256SUMS`，它描述该份发布快照，校验方法见 [verify_package.py](../tools/verify_package.py)。摘要只能用于比对文件一致性，不能证明作者身份。
+`docs/evidence/timings.json` 与 `cutover.json` 是固定字段的历史摘录；`campus-local.json` 与 `campus-examples.json` 来自本机公开代码的新实验。两份实验的随机激活码、口令、设备标记和请求头均不出现在报告里。公开的版本摘要仅由合成示例生成。归档内如含 `SHA256SUMS`，它描述该份发布快照，校验方法见 [verify_package.py](../tools/verify/verify_package.py)。摘要只能用于比对文件一致性，不能证明作者身份。

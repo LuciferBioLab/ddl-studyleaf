@@ -16,7 +16,7 @@ flowchart LR
   H -->|只切换单科版本| D
 ```
 
-- **授权数据**：`db/` 中 `rev_lab` 命名空间。`cards` 记录授权摘要、状态、科目、名额、期限和换绑余额；`devices` 记录浏览器标记摘要、会话摘要和最近访问；`staff`、`limits`、`audit`、`usage` 分别处理管理会话、限流、审计和用量快照。管理台不会把完整码作为检索字段公开。
+- **授权数据**：`backend/database/` 中 `rev_lab` 命名空间。`cards` 记录授权摘要、状态、科目、名额、期限和换绑余额；`devices` 记录浏览器标记摘要、会话摘要和最近访问；`staff`、`limits`、`audit`、`usage` 分别处理管理会话、限流、审计和用量快照。管理台不会把完整码作为检索字段公开。
 - **资料数据**：`releases` 仅存科目、版本号和可用状态。索引与文件在私有存储，不在授权表内。每科最多一个 `active` 版本；`available` 表示允许原来打开的页面继续请求这个版本的文件。
 - **学习数据**：保留原网页的 localStorage 键与序列化规则。授权服务不接收作答和错题历史。例外是使用者自己导出的本地文件，需要自己保管。示例里的两个最小练习用独立 `lab-demo-*` 键，不覆盖适配示例的记录。
 
@@ -31,7 +31,7 @@ flowchart LR
 | `GET /book/{subject}/text/*.js`、`pages/*` | 先按路径白名单解析，再查授权和清单；只有清单中存在的文件才能返回。已发布版本使用 `v/{version}/` 前缀固定资源。 |
 | `GET /`、`POST /api/check`、`POST /api/logout` | 兼容旧选科入口和主动注销。注销销毁会话，不等于释放浏览器名额。 |
 | `GET /admin`、`POST /api/admin/login`、`bye` | 管理界面可以打开，管理数据需独立的短时管理员会话。 |
-| `POST /api/admin/{action}` | `list`、`issue`、`edit`、`revoke`、`freeze`、`unfreeze`、`unbind`、`reset`、`review`、`export`、`backup`、`restore`、`probe`。字段与校验以 [处理器](../functions/review-lab/index.js) 和 [SQL 函数](../db/02-api.sql) 为准。 |
+| `POST /api/admin/{action}` | `list`、`issue`、`edit`、`revoke`、`freeze`、`unfreeze`、`unbind`、`reset`、`review`、`export`、`backup`、`restore`、`probe`。字段与校验以 [处理器](../backend/functions/review-lab/index.js) 和 [SQL 函数](../backend/database/02-api.sql) 为准。 |
 
 ```mermaid
 sequenceDiagram
@@ -66,7 +66,7 @@ sequenceDiagram
 
 ## 为什么长期凭证和短期提示并存
 
-[会话模块](../functions/review-lab/sessions.js) 将随机会话值、浏览器标记和可选签名提示放入同一个 Cookie。不同科目分别查 `rlLearn_im`、`rlLearn_gyn`，兼容 `rlLearn_all` 和旧版 `rlLearn`。主页访问或提示失效时可续写标称 365 天的 Cookie。浏览器自身的清理、隐私策略和授权到期仍可令会话提前失效。
+[会话模块](../backend/functions/review-lab/sessions.js) 将随机会话值、浏览器标记和可选签名提示放入同一个 Cookie。不同科目分别查 `rlLearn_im`、`rlLearn_gyn`，兼容 `rlLearn_all` 和旧版 `rlLearn`。主页访问或提示失效时可续写标称 365 天的 Cookie。浏览器自身的清理、隐私策略和授权到期仍可令会话提前失效。
 
 15 分钟签名提示可省去一次从设备倒查授权编号的步骤；它**不跳过**当前状态、绑定、期限、设备会话和版本检查。正常签名过期时回落到完整查询。每次受保护的请求仍要访问数据库；有多个兼容凭证时可能多查一次。不要把这描述成离线通行或完全无数据库访问。
 
@@ -81,6 +81,6 @@ sequenceDiagram
 
 ## 哪些是演示专用？
 
-[本机启动器](../demo/server.cjs) 使用内存 PGlite，模拟平台角色与存储桶元数据，载入实际 SQL。存储读取限制在 `fixtures/` 清单。它只接受 `127.0.0.1`、准确 Host 和同源请求，外层仅为本机 HTTP 移除 Cookie 的 `Secure` 标记。真实服务保持 HTTPS 与 `Secure`。不要将启动器当作生产部署，也不要给公网添加此例外。
+[本机启动器](../apps/demo/server.cjs) 使用内存 PGlite，模拟平台角色与存储桶元数据，载入实际 SQL。存储读取限制在 `examples/fixtures/` 清单。它只接受 `127.0.0.1`、准确 Host 和同源请求，外层仅为本机 HTTP 移除 Cookie 的 `Secure` 标记。真实服务保持 HTTPS 与 `Secure`。不要将启动器当作生产部署，也不要给公网添加此例外。
 
-[整包测试](../tests/whole.cjs) 使用确定性的授权替身，目的是遍历每个文件；[校园网测试](../tests/campus.cjs) 使用真实 SQL，目的是检验授权规则。两者互补，不把替身当数据库验收。
+[整包测试](../tests/browser/whole.cjs) 使用确定性的授权替身，目的是遍历每个文件；[校园网测试](../tests/integration/campus.cjs) 使用真实 SQL，目的是检验授权规则。两者互补，不把替身当数据库验收。

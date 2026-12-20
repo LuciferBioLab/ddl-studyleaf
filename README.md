@@ -1,134 +1,128 @@
-<p align="center">
-  <img src="docs/images/ddl-studyleaf.webp" alt="DDL StudyLeaf · 把期末复习做成一张 HTML 网页" width="100%" />
+![DDL StudyLeaf，把期末复习做成一张 HTML 网页](docs/assets/ddl-studyleaf.webp)
+
+# DDL StudyLeaf · 从一张 HTML 到全班的自习室
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FLuciferBioLab%2Fddl-studyleaf)
+[**下载单页自习室**](https://github.com/LuciferBioLab/ddl-studyleaf/raw/4276077e92c19174d8dd9b541ae23207ff31f7ec/apps/study/index.html)　·　[**下载离线手册**](https://github.com/LuciferBioLab/ddl-studyleaf/raw/4276077e92c19174d8dd9b541ae23207ff31f7ec/docs/DDL-StudyLeaf-Guide.html)　·　[**2.0 项目 ZIP**](https://github.com/LuciferBioLab/ddl-studyleaf/archive/4276077e92c19174d8dd9b541ae23207ff31f7ec.zip)
+
+**[完整教程 · 六篇 24 章](docs/README.md)　 /　 [校园网 429 实验](docs/04-optimization/16-campus-network.md)　 /　 [免费额度怎么算](docs/05-maintenance/20-budget.md)　 /　 [原工程复盘](docs/retrospective.md)**
+
+最开始，我只想把课件里的考点变成几道能点、能判分、能记住错题的题。把网页发进班群之后，问题变了。改了一道答案，怎么让同学收藏的链接继续有效？资料放在公开网页里，加个密码框够不够？同一个校园网，为什么前 36 个人能进，第 37 个人却被拦？
+
+这个仓库有一张能直接练习的 HTML、一套可在本机跑通的分科授权系统，以及把它们做出来的过程。公开练习是六道自编统计题，授权演示用两份合成课程。
+
+## 现在就试一题
+
+**直接用**　下载上方单页 HTML，用浏览器打开。第一题选「平均数」，读完解析，再到「待复习」改选中位数。重练通过后，第一次答错的成绩还在。
+
+**自己上线**　按钮导入仓库默认分支。若主分支尚未包含 2.0，请先下载上方 ZIP，把解压后的文件放进自己的 Git 仓库，再从 Vercel 导入该仓库。主分支已有 2.0 时，点 Deploy，登录 Vercel 并创建自己的 Git 副本。根目录保持默认，部署后从首页进入自习室或教程。公开站不需要云密钥。[部署步骤与失败排查](docs/02-deployment/07-vercel.md) · [GitHub Pages 自动发布](docs/02-deployment/08-pages.md)
+
+![自习室答题、错题记录与解析](docs/assets/study.png)
+
+<details>
+<summary>看看手机激活页、课程页面和管理后台</summary>
+<p>
+  <img src="docs/assets/gate.png" width="32%" alt="手机激活页面">
+  <img src="docs/assets/lesson.png" width="32%" alt="手机练习页">
 </p>
+<img src="docs/assets/dashboard.png" alt="两科授权管理演示">
+</details>
 
-# DDL StudyLeaf · HTML 期末复习手册
+## 本机三分钟跑通
 
-把考试日期、每日计划、答题解析和错题重练放进一个 HTML 文件。下载后用浏览器打开，离线也能学。
+安装 Node.js 24.11 或更新的 24.x 版本。下载 ZIP 并解压后从第三行开始，或者直接克隆仓库。
 
-[**下载完整项目**](https://github.com/LuciferBioLab/ddl-studyleaf/archive/refs/heads/main.zip)　·　[**查看单页自习室源码**](study/index.html)　·　[**获取 16 章离线图文手册**](docs/DDL-StudyLeaf-Guide.html)
-
-**[七天复习计划](docs/study.md) · [从零写一张复习卡](docs/html.md) · [部署到网页](docs/publish.md) · [原项目复盘](docs/retrospective.md) · [来源与改动](docs/source.md)**
-
-假设周五考试，今天是周二。你有六道题还没练，每天先做两道。第一题平均数算对了，却漏看「尽量少受极端值影响」。点下选项，页面就会解释为什么应该用中位数，并把这道题排进下一轮。
-
-**这就是用 HTML 复习的好处。** 一份文件同时容纳题目、计算过程和交互反馈。考试日期决定每天的建议题量，第一次作答留下真实起点，错题和猜对的题决定接下来练什么。修改一段题目数据，刷新就能试新题。
-
-![自习室演示，距考试三天，选错后显示解析并加入待复习](docs/images/study.png)
-
-## 先花三分钟试一遍
-
-1. 下载项目压缩包并解压，用浏览器打开 [study/index.html](study/index.html)。在 GitHub 文件页直接点文件名会看到源码。完整自习室只有一个 HTML 文件，内含六道自编题，无需登录。
-2. 选择三天后的考试日期。第一题选「平均数」，第二题选「4 分钟」并点「标记复习」。此时「已答」和「待复习」都是 2，首次答对 1 题。
-3. 点「待复习」重新作答。能解释第二题为什么要除以 5，再取消标记。点「导出记录」备份，换设备后可手动导入。
-
-如果浏览器限制本地文件存储，在项目根目录执行下方命令，再打开 [本机自习室](http://127.0.0.1:5173/)。
-
-```sh
-python -m http.server 5173 --bind 127.0.0.1 --directory study
+```bash
+git clone https://github.com/LuciferBioLab/ddl-studyleaf.git
+cd ddl-studyleaf
+npm ci --ignore-scripts
+npm run dev
 ```
 
-## 想把自己的笔记做成复习页？
+打开终端显示的 `http://127.0.0.1:5173/`。网址只在启动服务的电脑上有效。按 Ctrl+C 退出。
 
-打开 `study/index.html`，搜索 `const cards`。每道题只需要一个对象。用下面的例子理解结构，完整改题步骤见[制作教程](docs/html.md)。
+想试激活码、撤销和管理台，运行另一套本机演示。
 
-```js
-{
-  id: 'S04',
-  topic: '描述统计',
-  stem: '把 2、3、3、4、28 中的 28 改为 280，平均数增加多少？',
-  options: ['50.4', '252', '0'],
-  answer: 0, // 从零开始，第一项正确
-  why: '总和增加 252，样本量仍为 5，所以平均数增加 50.4。'
-}
-```
-
-| 想解决的问题 | 直接看这里 |
-|---|---|
-| 课件太多，怎么提取考点、安排最后一周？ | [来源表、错因记录、七天与一晚计划](docs/study.md) |
-| 怎样让题目能点击、显示解析、记住错题？ | [可复制的最小 HTML、进度格式与测试](docs/html.md) |
-| 如何让同学用手机打开？ | [公开网页发布、验收和回退](docs/publish.md) |
-| 已有课程要保留原分享链接、题号和进度怎么办？ | [原工程复盘](docs/retrospective.md) · [资料适配和回滚](docs/materials.md) |
-| 哪些数据来自原项目，哪些是新示例？ | [源码来历](docs/source.md) · [脱敏边界](docs/public-scope.md) · [测试证据](docs/testing.md) |
-
-> **发布前先看这里**　公开自习室的题目和答案都在 HTML 中。学习记录只写入当前浏览器，导出文件请自行保管。不要把受限课程、真实激活码或个人记录提交到公开仓库。GitHub Pages 工作流需要手动运行，只发布这个公开练习页。
-
-## 进阶实践 · 给已有复习网页加上分科授权
-
-以下是原项目 Review Gate 的授权教学版。它从两份已有的静态复习网页出发，保留原课程的作答和进度格式，在服务器交付课程前检查权限。公开代码包含授权服务、管理台、数据库脚本和版本工具。原课程用合成的排序练习替代。
-
-**自习室与授权演示是两个独立入口。** 下方命令启动合成课程，用于研究授权流程。它不会加载上面的自习室，也不会连接真实云账号。
-
-### 在本机体验两科授权
-
-需要 Node.js 24.11 或更高版本（本次用 24.x）和 npm。在含 `package.json` 的目录打开终端：
-
-```sh
-npm ci --ignore-scripts --no-audit --no-fund
+```bash
 npm start
 ```
 
-Windows 也可以双击 **[启动本地演示.cmd](启动本地演示.cmd)**。首次安装依赖需要联网；演示本身只监听本机，使用临时 PostgreSQL 数据库，不要求云账号、Python 或自建服务器。
+Windows 也可以双击 `deploy/windows/启动本地演示.cmd`。终端会显示两科地址、临时激活码和管理口令。先用内科码打开妇产科，确认跨科会被拒绝。再用对应的码激活。演示退出后临时数据库清空。[完整操作](docs/06-reproduction/23-local.md)
 
-1. 终端会分别打印两科的**临时激活码**。打开 [内科示例](http://127.0.0.1:4173/review-lab/book/im/index.html)，输入内科码，选择「乙」，查看插图。刷新同一个页面，应不需要再输码，答案仍在。
-2. 打开 [妇产科示例](http://127.0.0.1:4173/review-lab/book/gyn/index.html)，验证内科码不能跨科，再输入妇产科码。两科能在同一浏览器共存。
-3. 打开 [本机管理后台](http://127.0.0.1:4173/review-lab/admin)，用终端打印的**一次性管理口令**登录。过期时在启动窗口按回车获取新口令。尝试生成新码、修改浏览器名额、解绑或撤销，再重新打开对应学习页。
+## 从一道题到两套课程
 
-按 `Ctrl+C` 停止。重启会清空演示数据库、重发演示码，但不会替你清除浏览器里的模拟答案。端口可用 `REVIEW_GATE_PORT` 改，访问地址以终端为准。**不要将此演示端口转发到公网。**
+最小的题目只需要一段数据。在 [自习室源码](apps/study/index.html) 搜索 `const cards` 并在数组末尾追加新对象，注意前一个对象后的逗号。
 
-<p align="center">
-  <img src="docs/images/gate.png" alt="本机首次激活页面，未输入任何码" width="275" />
-  &nbsp;&nbsp;
-  <img src="docs/images/lesson.png" alt="激活后的合成练习、解析和插图" width="275" />
-</p>
-
-<details>
-<summary>查看管理员界面（本机合成数据）</summary>
-
-![管理台：批量发码、科目选择、名额设置、有效期](docs/images/dashboard.png)
-
-</details>
-
-### 授权设计与边界
-
-| 需求 | 实现 | 边界 |
-|---|---|---|
-| 一人一码，默认 3 + 2 | 每码默认 3 个浏览器名额，可调 1–99；另有 2 次管理员人工换绑 | 不是第 4、5 个额外名额；不锁 IP，不识别物理硬件 |
-| 尽量只激活一次 | 每科独立 HttpOnly Cookie，标称 365 天，按需续期；保留整套授权兼容 | 授权状态、实际存储寿命、清理数据和换浏览器都会影响会话 |
-| 不打断学习 | 打开主页或加载新文件时验证；已载入的题目在本页处理 | 没有心跳，撤销不会抹掉已经交付的内容 |
-| 避免重复下载 | 先校验权限，再决定 `304` 或返回文件；私有缓存 | 减少传输字节，不等于取消新资源的鉴权请求 |
-| 经常修订课程 | 每科一个当前版本；按内容摘要复用文件，保留历史快照 | 可修改已适配格式，不承诺任意 HTML 自动兼容 |
-| 保留学习进度 | 延用各自的本地存储键和永久题号；支持原格式导出与导入 | 换域名、浏览器或微信容器时，进度不会自动同步 |
-
-### 哪些结果可以复核？
-
-- **本机公开版**：同一出口、300 个模拟学习者、两科共 600 个独立码，顺序激活 600 次、复访 600 次。另测第 4 个浏览器拒绝、两次管理员解绑和撤销。[结果 JSON](docs/evidence/campus-local.json) · [测试源码](tests/campus.cjs)
-- **历史项目**：两份真实课程共 1,979 道题、764 个受保护文件。旧入口 WebKit 模拟复访增加 **492 ms**，超过 300 ms 目标；微信真机有打不开的反馈。没有把浏览器模拟、一次成功访问或顺序测试写成真机全通过、300 人并发或生产可用性承诺。
-- **不公开**：原题库、教材图片、原始站点、凭据、用户数据和未经脱敏的聊天或操作日志。附带的性能样本只含数值、布尔值和固定字段，可用 `python tools/compare.py` 离线复算。
-
-## 从哪里读代码？
-
-| 入口 | 内容 |
-|---|---|
-| [开发复盘](docs/retrospective.md) | 为什么一次 200 是失败、第 37 次激活发生了什么、怎样保住旧学习进度 |
-| [架构与接口](docs/architecture.md) | 请求顺序、授权、缓存、表结构、版本切换、服务边界 |
-| [管理员手册](docs/operations.md) | 分科、批量发码、换绑、备份、常见故障 |
-| [更新与适配](docs/materials.md) | 两种资料格式、题号保护、增量发布、回滚、增加新科目 |
-| [部署参考](docs/deployment.md) | 隔离云环境、私有桶、Windows 工具、静态分享入口和限制 |
-| [验证与性能](docs/testing.md) | 可重复命令、原始计时、历史抽样、未覆盖项 |
-| [发布边界](docs/public-scope.md) | 私有工程到开源版的差异、哪些文件不能提交 |
-| [安全说明](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) | 风险报告、改动前检查和版本范围 |
-
-```text
-study/                  DDL StudyLeaf 独立自习室，单个 HTML 文件
-demo/                   本机启动器，复用实际 SQL 与服务端处理函数
-functions/review-lab/    Node HTTP 服务、会话、学生页、管理台与云端依赖锁
-db/                     PostgreSQL 初始化、迁移与授权函数
-fixtures/               即开即用的两个最小示例，共 6 个文件
-examples/               两种原格式的合成课程，供导入和版本更新演练
-tools/                  Python 资料检查、入口生成、部署及日常维护工具
-tests/                  服务、SQL、页面、更新、回滚及进度迁移测试
-docs/                   复盘、文档、公开版截图与脱敏数据
+```js
+{
+  id: 'S07', topic: '描述统计',
+  stem: '把 2、3、3、4、28 中的 28 改为 280，平均数增加多少？',
+  options: ['50.4', '252', '0'],
+  answer: 0,
+  why: '总和增加 252，样本数仍为 5。'
+}
 ```
 
-**许可**：[MIT](LICENSE)，适用于仓库内自行创作并有权许可的代码、文档和示例；不授权任何未提供的真实课程或第三方内容。[第三方依赖](THIRD_PARTY.md)。`private: true` 只用于防止误发 npm 包，不妨碍阅读和使用本仓库。
+原项目的两科合计 1,979 题、764 个需要授权的文件。旧站一次匿名请求就能下载 1,674 个答案字段。后来我把花生壳 Drop 留作分享入口，腾讯云 CloudBase 负责授权和交付资料。旧浏览器先导出记录，再点链接进入新站。
+
+```mermaid
+flowchart LR
+    A[同学] --> B[公开自习室]
+    B --> C[浏览器进度]
+    A --> D[花生壳 Drop 旧链接]
+    D -->|主动点击| E[腾讯云 CloudBase 云函数]
+    E -->|核对科目和绑定| F[(PostgreSQL)]
+    E -->|授权后读文件| G[私有存储]
+    H[管理后台] --> E
+    I[资料工具] -->|增量更新| G
+    I -->|切换版本| F
+```
+
+## 白嫖、校园网与踩坑
+
+**省掉反复传输。** 答题、判分和错题记录放在浏览器。授权版复访先查权限，脚本和图片没变才返回 304。以 300 人、两科、每科 2 MB 为例，第一次传输就有约 1.2 GB。离线手册第 20 章可以自己调人数和命中率。原项目用量门槛不代表今天可用的免费套餐。
+
+**同一个出口不等于同一台设备。** 旧规则在五分钟内把全班的第 37 次激活挡住了。数据库改按出口和已签发码计数，应用层把激活与其他操作的预算分开。
+
+```js
+if(!admin&&op==='activate')limited('activate:'+lim,720);
+else limited(lim,250);
+```
+
+这是[服务端节选](backend/functions/review-lab/index.js)，数字是当时单实例每分钟的实验配置。重跑以下两条命令观察修复结果和历史延迟。
+
+```bash
+npm run test:campus
+python -B -m tools.verify.compare
+```
+
+| 证据 | 读数与边界 |
+|---|---|
+| [同一出口的顺序实验](docs/evidence/campus-local.json) | 300 个模拟学习者，600 次激活和 600 次复访。第 37 次未知码被拒后，有效码仍能用。未测 300 人同时打开 |
+| [历史浏览器采样](docs/testing.md) | iPad WebKit 模拟从原站 40 ms 到旧分享入口 532 ms，增加 492 ms，超过预定目标 |
+| [微信、分享资源不可用](docs/04-optimization/18-connection.md) | 区分网络故障、平台提示、授权和进度迁移，保留真机验证的限制 |
+
+## 选一条学习路线
+
+| 想完成的事情 | 从这里开始 |
+|---|---|
+| 01–05　把笔记变成能练的题 | [第一张卡片](docs/01-html/03-first-page.md) · [错题记录](docs/01-html/04-records.md) · [考前七天](docs/study.md) |
+| 06–10　把网页发进班群 | [Vercel](docs/02-deployment/07-vercel.md) · [Pages](docs/02-deployment/08-pages.md) · [花生壳 Drop](docs/02-deployment/09-drop.md) |
+| 11–15　让受限资料按科目开放 | [腾讯云](docs/03-cloudbase/12-cloudbase.md) · [数据库](docs/03-cloudbase/13-database.md) · [管理台](docs/03-cloudbase/15-admin.md) |
+| 16–19　定位校园网与性能问题 | [两层限流的代码](docs/04-optimization/17-rate-limit.md) · [缓存与性能复算](docs/04-optimization/19-performance.md) |
+| 20–22　控制成本、维护题库 | [免费额度](docs/05-maintenance/20-budget.md) · [增量更新](docs/05-maintenance/21-update.md) · [回滚](docs/05-maintenance/22-rollback.md) |
+| 23–24　独立复现 | [本机闭环](docs/06-reproduction/23-local.md) · [上线验收](docs/06-reproduction/24-launch.md) |
+
+## 仓库地图
+
+```text
+apps/        自习室、教程界面和本机演示
+backend/     云函数与 PostgreSQL 迁移
+deploy/      腾讯云、Drop 和 Windows 操作入口
+docs/        24 章教程、参考文档、截图与脱敏证据
+examples/    可复制的第一张卡、课程与最小测试资料
+tools/       构建、管理、资料处理和核验
+tests/       单元、浏览器、集成与部署测试
+```
+
+公开站只上传 `dist/`。受限课程、真实学生记录、账户密钥请保留在仓库之外。原站地址和真实题库未公开。[项目来源](docs/source.md) · [安全说明](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT](LICENSE) · [第三方说明](THIRD_PARTY.md)
