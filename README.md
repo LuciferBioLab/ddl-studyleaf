@@ -3,7 +3,7 @@
 # DDL StudyLeaf · 从一张 HTML 到全班的自习室
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FLuciferBioLab%2Fddl-studyleaf)
-[**下载单页自习室**](https://github.com/LuciferBioLab/ddl-studyleaf/raw/refs/heads/main/apps/study/index.html)　·　[**下载离线手册**](https://github.com/LuciferBioLab/ddl-studyleaf/raw/refs/heads/main/docs/DDL-StudyLeaf-Guide.html)　·　[**项目 ZIP**](https://github.com/LuciferBioLab/ddl-studyleaf/archive/refs/heads/main.zip)
+[**下载单页自习室**](https://github.com/LuciferBioLab/ddl-studyleaf/raw/4276077e92c19174d8dd9b541ae23207ff31f7ec/apps/study/index.html)　·　[**下载离线手册**](https://github.com/LuciferBioLab/ddl-studyleaf/raw/4276077e92c19174d8dd9b541ae23207ff31f7ec/docs/DDL-StudyLeaf-Guide.html)　·　[**2.0 项目 ZIP**](https://github.com/LuciferBioLab/ddl-studyleaf/archive/4276077e92c19174d8dd9b541ae23207ff31f7ec.zip)
 
 **[完整教程 · 六篇 24 章](docs/README.md)　 /　 [校园网 429 实验](docs/04-optimization/16-campus-network.md)　 /　 [免费额度怎么算](docs/05-maintenance/20-budget.md)　 /　 [原工程复盘](docs/retrospective.md)**
 
@@ -15,7 +15,7 @@
 
 **直接用**　下载上方单页 HTML，用浏览器打开。第一题选「平均数」，读完解析，再到「待复习」改选中位数。重练通过后，第一次答错的成绩还在。
 
-**自己上线**　点 Deploy，登录 Vercel 并创建自己的 Git 副本。根目录保持默认，部署后从首页进入自习室或教程。公开站不需要云密钥。[部署步骤与失败排查](docs/02-deployment/07-vercel.md) · [GitHub Pages 自动发布](docs/02-deployment/08-pages.md)
+**自己上线**　按钮导入仓库默认分支。若主分支尚未包含 2.0，请先下载上方 ZIP，把解压后的文件放进自己的 Git 仓库，再从 Vercel 导入该仓库。主分支已有 2.0 时，点 Deploy，登录 Vercel 并创建自己的 Git 副本。根目录保持默认，部署后从首页进入自习室或教程。公开站不需要云密钥。[部署步骤与失败排查](docs/02-deployment/07-vercel.md) · [GitHub Pages 自动发布](docs/02-deployment/08-pages.md)
 
 ![自习室答题、错题记录与解析](docs/assets/study.png)
 
