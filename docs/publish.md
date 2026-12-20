@@ -15,7 +15,7 @@
 独立自习室没有外部依赖。若浏览器限制本地文件存储，在项目根目录运行下列命令，只提供 `study` 子目录。
 
 ```sh
-python -m http.server 5173 --bind 127.0.0.1 --directory study
+python -m http.server 5173 --bind 127.0.0.1 --directory apps/study
 ```
 
 访问 本机自习室 `http://127.0.0.1:5173/`。选日期、做错一题、导出记录、刷新并打开「待复习」。关掉终端会停止服务。下一次沿用相同地址和浏览器。用 `localhost` 替换 `127.0.0.1` 也会改变存储来源。
@@ -31,13 +31,7 @@ npm start
 
 ## 2　发布可公开的练习
 
-仓库提供[手动发布工作流](../.github/workflows/pages.yml)。它只会把 `apps/study/index.html` 复制到站点根目录。正常提交只执行[检查工作流](../.github/workflows/checks.yml)。以下操作由拥有项目管理权限的人在仓库建好、源码上传后执行。
-
-1. 在主分支审阅 `apps/study/index.html`。搜索课程名称、个人信息、私有链接和凭据，确认这六道自编题及答案允许公开。
-2. 在仓库「设置」中找到网页托管设置（Pages），将生成和部署的来源设为 GitHub Actions。若组织禁止此功能，由管理员核实策略。
-3. 进入「操作」页，选择「发布公开自习室」，手动运行工作流，分支选 `main`。执行记录中应有「只复制公开练习页」和「发布网页」两步。打开部署结果提供的实际地址。
-4. 用手机和桌面各试一次。确认首页为 DDL StudyLeaf、没有网络题库依赖、错题可以重练。用无痕窗口验证新访客看到空记录。站点和本地不是同一来源，要迁移记录请手动导入。
-5. 改题后重新运行同一工作流。需要回退时从已验证的提交恢复单个文件，审阅差异后提交并重新发布。回退 HTML 不会回退访问者浏览器中的数据。
+首次在 Settings → Pages 选择 GitHub Actions。[主分支自动发布](../.github/workflows/pages.yml)复用[项目检查](../.github/workflows/checks.yml)，只上传构建后的公开站。也可手动重发。见 [Vercel 一键部署](02-deployment/07-vercel.md)、[Pages 配置](02-deployment/08-pages.md)和[花生壳 Drop 更新](02-deployment/09-drop.md)。打开部署记录中的实际网址，检查首页、自习室、刷新、导出及下载。回退时先审阅差异。
 
 ```sh
 git log --oneline -- apps/study/index.html

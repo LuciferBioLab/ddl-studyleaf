@@ -17,7 +17,7 @@ ec38d00739153eb979d894ce7210b68e208e964d1bae988cd67e8c4da6a2d0c0
 | 原项目的历史记录 | 两科合计 1,979 道题、764 个受保护文件，链接切换与延迟观察 | [开发复盘](retrospective.md)、[计时数据](evidence/timings.json)、[抽验摘要](evidence/cutover.json) |
 | 原版可以运行的代码 | Node 服务、管理界面、SQL、两科合成示例、发布与回滚工具 | [架构](architecture.md)、[验证命令](testing.md)、[资料约定](materials.md) |
 | 本次新增 | DDL 倒计时、六道原创练习、错题队列、导入导出、自习室截图、学习和开发教程 | [自习室](../apps/study/index.html)、[网页测试](../tests/browser/study.cjs)、[七天计划](study.md) |
-| 本次新增的部署支持 | 仅手动触发的公开单页工作流 | [工作流文件](../.github/workflows/pages.yml)、[部署说明](publish.md) |
+| 本次新增的部署支持 | 公开站自动构建发布与手动重发 | [工作流文件](../.github/workflows/pages.yml)、[部署说明](publish.md) |
 
 原课程的医学题目、教材插图和工作日志未随包提供。统计练习和七天安排为本次教学示例，未用真实学生记录做效果评估。没有在新账号上重建原云服务，也没有可供访问的原站或管理凭据。
 
@@ -49,13 +49,12 @@ git show v0.1.0:README.md
 
 ## 怎样生成离线图文手册
 
-在项目根目录安装好 Python 3.12 以上版本和 Pandoc 3 后运行下方命令。只阅读手册时，直接用浏览器打开源码包里的 `docs/DDL-StudyLeaf-Guide.html` 即可。
+在 Node 24.11+ 的项目根目录执行以下命令。[站点生成器](../tools/build/site.cjs)按[导航](navigation.json)生成 24 章教程、附录和离线手册。默认只写入 dist，发布前加参数同步仓库下载文件。
 
 ```sh
-python -B tools/build_guide.py
+npm ci --ignore-scripts
+npm run build -- --sync
 ```
-
-[生成脚本](../tools/build_guide.py)按目录顺序读取 16 份中文文档，转换标题、表格和代码块，再把封面、截图和自习室文件嵌进同一份 HTML。离线版把流程图改为文字说明，保留仓库版中的源码路径。重新生成会覆盖手册，修改内容请从对应的 Markdown 文件入手。
 
 ## 外部资料
 

@@ -19,7 +19,7 @@ npx playwright install chromium webkit
 | 命令 | 本次公开版验证 | 证明的范围 |
 |---|---|---|
 | `npm test` | 15 项通过 | 激活码、字段、备份完整性、CSV、安全响应、会话续期、ETag 前校验、真实 SQL 演示闭环 |
-| `python -B -m unittest discover -s tests -p "test_*.py"` | 18 项通过 | 解析、资料关系、退役 ID、输入限制、单页更新、入口打包、指针失败复原等 |
+| `python -B -m unittest discover -s tests -p "test_*.py"` | 22 项通过 | 解析、资料关系、退役 ID、输入限制、单页更新、入口打包、指针失败复原等 |
 | `npm run test:campus` | 两科各 300 张，激活和复访各 600 次 | 临时 SQL，同一网络出口，顺序测试；[JSON](evidence/campus-local.json) |
 | `python -B -m tests.integration.campus_examples` | 切换为两份带版本号的合成首页再验证 | 使用不同输入重复同一实验，核对内容版本和题数；[JSON](evidence/campus-examples.json) |
 | `npm run test:ui` | 4 组激活布局、2 组管理交互、2 组完整演示 | Chromium 和 WebKit 运行本机页面，无真实账号 |
@@ -34,7 +34,7 @@ npx playwright install chromium webkit
 - [demo.test.js](../tests/unit/demo.test.js)、[demo-browser.cjs](../tests/browser/demo-browser.cjs) 与 [campus.cjs](../tests/integration/campus.cjs) 使用实际 SQL 和 HTTP 逻辑。后者的 `people` 是模拟标记数，不是同时打开的浏览器数。两套校园网结果是重复实验，不应相加成用户规模。
 - [whole.cjs](../tests/browser/whole.cjs) 用本机替身遍历文件并检查界面；[entry-progress.cjs](../tests/browser/entry-progress.cjs) 在内存中提供两个不同来源，观察本地数据。它们不验证真实托管平台。
 - [test_release.py](../tests/unit/test_release.py) 让发布后检查主动失败，并模拟远端对象存储和数据库指针；断言仅一个变化文件加清单、原指针和原快照恢复。并非真实云端灾难恢复演练。
-- 公开截图来自 `node tests/browser/demo-browser.cjs docs/images`。此命令可覆盖三张本机截图；只用合成数据，截取管理员页面时排除授权列表。封面为另外排版的静态图。
+- 公开截图来自 `node tests/browser/demo-browser.cjs docs/assets`。此命令可覆盖三张本机截图；只用合成数据，截取管理员页面时排除授权列表。封面为另外排版的静态图。
 
 ## 二、原工程的历史计时
 

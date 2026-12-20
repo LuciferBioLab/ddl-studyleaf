@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一张复习卡</title>
+<style>
+  body { max-width: 36rem; margin: 10vh auto; padding: 1rem; font: 18px/1.7 system-ui; }
+  button { padding: .7rem 1rem; margin: .25rem; font: inherit; }
+  output { display: block; margin-top: 1rem; color: #16584a; }
+</style>
+<h1>描述统计</h1>
+<p>把 2、3、3、4、28 中的 28 改为 280，哪个统计量保持不变？</p>
+<button type="button" data-id="mean">平均数</button>
+<button type="button" data-id="median">中位数</button>
+<output aria-live="polite"></output>
+<script>
+  const key = 'my-notes-S01';
+  const output = document.querySelector('output');
+  let count = 0;
+  try { count = Number(localStorage.getItem(key)) || 0; } catch {}
+  output.textContent = '已练习 ' + count + ' 次';
+  for (const b of document.querySelectorAll('button')) {
+    b.onclick = () => {
+      const right = b.dataset.id === 'median';
+      count++;
+      output.textContent = (right ? '答对了。' : '再想想。') +
+        '中间的数始终是 3。已练习 ' + count + ' 次。';
+      try { localStorage.setItem(key, String(count)); }
+      catch { output.textContent += ' 浏览器未允许保存。'; }
+    };
+  }
+</script>
+</html>

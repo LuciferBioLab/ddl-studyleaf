@@ -6,6 +6,7 @@
 |---|---|---|
 | Node.js、npm | HTTP 服务和测试 | [根项目配置](package.json) |
 | `@electric-sql/pglite` | 本机临时 PostgreSQL | [根锁文件](package-lock.json) |
+| Markdown-it、Highlight.js | 教程渲染与代码高亮 | [根锁文件](package-lock.json) |
 | Playwright、Chromium / WebKit | 自动化本机浏览器演练 | [根锁文件](package-lock.json)，浏览器另装 |
 | `@cloudbase/node-sdk` | 可选的真实云函数适配器 | [云函数依赖锁](backend/functions/review-lab/package-lock.json) |
 | Python、Pillow、httpx | 资料校验、图片检查与云环境工具 | [Python 依赖](requirements.txt) |

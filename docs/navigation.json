@@ -1,0 +1,170 @@
+[
+  {
+    "id": "start",
+    "title": "为什么我选一张 HTML 复习",
+    "group": "做一张复习页",
+    "path": "docs/01-html/01-start.md",
+    "source": "apps/study/index.html"
+  },
+  {
+    "id": "cards",
+    "title": "把课件变成能检验理解的题",
+    "group": "做一张复习页",
+    "path": "docs/01-html/02-cards.md",
+    "source": "apps/study/index.html"
+  },
+  {
+    "id": "first-page",
+    "title": "手写第一张会判分的复习卡",
+    "group": "做一张复习页",
+    "path": "docs/01-html/03-first-page.md",
+    "source": "examples/basic/index.html"
+  },
+  {
+    "id": "records",
+    "title": "第一次答错，第二次答对，明天还练吗？",
+    "group": "做一张复习页",
+    "path": "docs/01-html/04-records.md",
+    "source": "apps/study/index.html"
+  },
+  {
+    "id": "mobile",
+    "title": "手机上能单手完成一次练习吗？",
+    "group": "做一张复习页",
+    "path": "docs/01-html/05-mobile.md",
+    "source": "tests/browser/study.cjs"
+  },
+  {
+    "id": "localhost",
+    "title": "为什么同学点开我的链接却连不上？",
+    "group": "分享给全班",
+    "path": "docs/02-deployment/06-localhost.md",
+    "source": "apps/study/index.html"
+  },
+  {
+    "id": "vercel",
+    "title": "点一次部署，获得自己的自习室",
+    "group": "分享给全班",
+    "path": "docs/02-deployment/07-vercel.md",
+    "source": "vercel.json"
+  },
+  {
+    "id": "pages",
+    "title": "让 GitHub 在合并后自动发布",
+    "group": "分享给全班",
+    "path": "docs/02-deployment/08-pages.md",
+    "source": ".github/workflows/pages.yml"
+  },
+  {
+    "id": "drop",
+    "title": "花生壳 Drop 怎样保留班群里的旧链接",
+    "group": "分享给全班",
+    "path": "docs/02-deployment/09-drop.md",
+    "source": "deploy/oray/update.py"
+  },
+  {
+    "id": "hosting",
+    "title": "公开练习、班群分享和私有课程怎么选",
+    "group": "分享给全班",
+    "path": "docs/02-deployment/10-hosting.md",
+    "source": "tools/build/site.cjs"
+  },
+  {
+    "id": "private",
+    "title": "一次 HTTP 200 为什么意味着失败？",
+    "group": "接入分科授权",
+    "path": "docs/03-cloudbase/11-private.md",
+    "source": "backend/functions/review-lab/index.js"
+  },
+  {
+    "id": "cloudbase",
+    "title": "在腾讯云 CloudBase 上准备隔离环境",
+    "group": "接入分科授权",
+    "path": "docs/03-cloudbase/12-cloudbase.md",
+    "source": "tools/shared/cloud.py"
+  },
+  {
+    "id": "database",
+    "title": "一张码、三个浏览器和两次换绑",
+    "group": "接入分科授权",
+    "path": "docs/03-cloudbase/13-database.md",
+    "source": "backend/database/02-api.sql"
+  },
+  {
+    "id": "function",
+    "title": "云函数怎样把私有文件交给正确的人",
+    "group": "接入分科授权",
+    "path": "docs/03-cloudbase/14-function.md",
+    "source": "deploy/cloudbase/deploy.py"
+  },
+  {
+    "id": "admin",
+    "title": "给一个班发码，先拿两张试试",
+    "group": "接入分科授权",
+    "path": "docs/03-cloudbase/15-admin.md",
+    "source": "backend/functions/review-lab/admin.html"
+  },
+  {
+    "id": "campus-network",
+    "title": "为什么第 37 个同学激活失败？",
+    "group": "校园网与性能",
+    "path": "docs/04-optimization/16-campus-network.md",
+    "source": "tests/integration/campus.cjs"
+  },
+  {
+    "id": "rate-limit",
+    "title": "两层限流怎样配合才不误伤同学",
+    "group": "校园网与性能",
+    "path": "docs/04-optimization/17-rate-limit.md",
+    "source": "backend/functions/review-lab/index.js"
+  },
+  {
+    "id": "connection",
+    "title": "微信打不开，先找出卡在哪一跳",
+    "group": "校园网与性能",
+    "path": "docs/04-optimization/18-connection.md",
+    "source": "deploy/oray/entries.py"
+  },
+  {
+    "id": "performance",
+    "title": "同学点开链接到底要等多久？",
+    "group": "校园网与性能",
+    "path": "docs/04-optimization/19-performance.md",
+    "source": "backend/functions/review-lab/index.js"
+  },
+  {
+    "id": "budget",
+    "title": "怎么尽量白嫖，又不被超额费用吓一跳",
+    "group": "用量与维护",
+    "path": "docs/05-maintenance/20-budget.md",
+    "source": "deploy/cloudbase/database.py"
+  },
+  {
+    "id": "update",
+    "title": "只改了一道题，怎么保住全班的错题本？",
+    "group": "用量与维护",
+    "path": "docs/05-maintenance/21-update.md",
+    "source": "tools/materials/publish.py"
+  },
+  {
+    "id": "rollback",
+    "title": "发布后检查失败，如何回到上一版",
+    "group": "用量与维护",
+    "path": "docs/05-maintenance/22-rollback.md",
+    "source": "tests/unit/test_release.py"
+  },
+  {
+    "id": "local",
+    "title": "本机跑通两科授权和管理后台",
+    "group": "完整复现",
+    "path": "docs/06-reproduction/23-local.md",
+    "source": "apps/demo/server.cjs"
+  },
+  {
+    "id": "launch",
+    "title": "从空环境到发出第一条班群链接",
+    "group": "完整复现",
+    "path": "docs/06-reproduction/24-launch.md",
+    "source": "deploy/oray/build_entry.py"
+  }
+]
