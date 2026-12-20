@@ -1,33 +1,51 @@
-name: 发布公开自习室
+name: 发布教程与自习室
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  publish:
+  build:
     if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/checks.yml
+  publish:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: 只复制公开练习页
-        run: |
-          test -f study/index.html && test ! -L study/index.html
-          mkdir _site
-          cp study/index.html _site/index.html
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - name: 发布网页
+      - name: 发布经过测试的静态产物
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: 检查线上内容
+        env:
+          BASE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          check_page() {
+            for delay in 2 5 10 15; do
+              if curl --max-time 25 --fail -LsS "${BASE_URL%/}/$1" -o "$RUNNER_TEMP/page" && grep -Fq "$2" "$RUNNER_TEMP/page"; then
+                return 0
+              fi
+              sleep "$delay"
+            done
+            echo "Failed: $1"
+            return 1
+          }
+          check_page "" "从一张 HTML 到全班的自习室"
+          check_page "study/" "ddl-studyleaf-stats-v1"
+          check_page "guide/" "完整教程"
+          check_page "guide/campus-network/" "wrongCode37thDenied"
+          check_page "guide/cloudbase/" "REVIEW_GATE_ENV"
+          check_page "downloads/DDL-StudyLeaf.html" "ddl-studyleaf-stats-v1"
+          check_page "downloads/DDL-StudyLeaf-Guide.html" "离线实战手册"
