@@ -1,0 +1,25 @@
+{
+  "envId": "REPLACE_WITH_ENV_ID",
+  "region": "ap-shanghai",
+  "functionRoot": "./functions",
+  "functions": [
+    {
+      "name": "review-lab",
+      "type": "HTTP",
+      "runtime": "Nodejs24.11",
+      "timeout": 3,
+      "memorySize": 1024,
+      "installDependency": false,
+      "ignore": [
+        ".git",
+        ".env*",
+        ".private"
+      ],
+      "envVariables": {
+        "CLOUDBASE_APIKEY": "{{env.LAB_SERVER_KEY}}",
+        "LAB_SEAL": "{{env.LAB_SEAL_KEY}}",
+        "LAB_ORIGIN": "https://review.example.invalid"
+      }
+    }
+  ]
+}

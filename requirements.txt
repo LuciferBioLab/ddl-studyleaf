@@ -1,3 +1,3 @@
-# Optional: import checks, versioning, browser rehearsals and Windows cloud tools.
-httpx>=0.28.1,<0.29
-Pillow>=11.3,<14
+# Optional Windows publisher only. The Node.js demo does not use Python.
+httpx==0.28.1
+Pillow==13.0.0
