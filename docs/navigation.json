@@ -53,14 +53,14 @@
     "title": "让 GitHub 在合并后自动发布",
     "group": "分享给全班",
     "path": "docs/02-deployment/08-pages.md",
-    "source": ".github/workflows/pages.yml"
+    "source": "tools/build/site.cjs"
   },
   {
     "id": "drop",
     "title": "花生壳 Drop 怎样保留班群里的旧链接",
     "group": "分享给全班",
     "path": "docs/02-deployment/09-drop.md",
-    "source": "deploy/oray/update.py"
+    "source": "tools/onboard.py"
   },
   {
     "id": "hosting",
@@ -74,35 +74,35 @@
     "title": "一次 HTTP 200 为什么意味着失败？",
     "group": "接入分科授权",
     "path": "docs/03-cloudbase/11-private.md",
-    "source": "backend/functions/review-lab/index.js"
+    "source": "functions/review-lab/index.js"
   },
   {
     "id": "cloudbase",
     "title": "在腾讯云 CloudBase 上准备隔离环境",
     "group": "接入分科授权",
     "path": "docs/03-cloudbase/12-cloudbase.md",
-    "source": "tools/shared/cloud.py"
+    "source": "tools/cloud.py"
   },
   {
     "id": "database",
     "title": "一张码、三个浏览器和两次换绑",
     "group": "接入分科授权",
     "path": "docs/03-cloudbase/13-database.md",
-    "source": "backend/database/02-api.sql"
+    "source": "db/02-api.sql"
   },
   {
     "id": "function",
     "title": "云函数怎样把私有文件交给正确的人",
     "group": "接入分科授权",
     "path": "docs/03-cloudbase/14-function.md",
-    "source": "deploy/cloudbase/deploy.py"
+    "source": "tools/deploy.py"
   },
   {
     "id": "admin",
     "title": "给一个班发码，先拿两张试试",
     "group": "接入分科授权",
     "path": "docs/03-cloudbase/15-admin.md",
-    "source": "backend/functions/review-lab/admin.html"
+    "source": "functions/review-lab/admin.html"
   },
   {
     "id": "campus-network",
@@ -116,55 +116,55 @@
     "title": "两层限流怎样配合才不误伤同学",
     "group": "校园网与性能",
     "path": "docs/04-optimization/17-rate-limit.md",
-    "source": "backend/functions/review-lab/index.js"
+    "source": "functions/review-lab/index.js"
   },
   {
     "id": "connection",
     "title": "微信打不开，先找出卡在哪一跳",
     "group": "校园网与性能",
     "path": "docs/04-optimization/18-connection.md",
-    "source": "deploy/oray/entries.py"
+    "source": "tools/entries.py"
   },
   {
     "id": "performance",
     "title": "同学点开链接到底要等多久？",
     "group": "校园网与性能",
     "path": "docs/04-optimization/19-performance.md",
-    "source": "backend/functions/review-lab/index.js"
+    "source": "functions/review-lab/index.js"
   },
   {
     "id": "budget",
     "title": "怎么尽量白嫖，又不被超额费用吓一跳",
     "group": "用量与维护",
     "path": "docs/05-maintenance/20-budget.md",
-    "source": "deploy/cloudbase/database.py"
+    "source": "tools/database.py"
   },
   {
     "id": "update",
     "title": "只改了一道题，怎么保住全班的错题本？",
     "group": "用量与维护",
     "path": "docs/05-maintenance/21-update.md",
-    "source": "tools/materials/publish.py"
+    "source": "tools/publish.py"
   },
   {
     "id": "rollback",
     "title": "发布后检查失败，如何回到上一版",
     "group": "用量与维护",
     "path": "docs/05-maintenance/22-rollback.md",
-    "source": "tests/unit/test_release.py"
+    "source": "tests/test_course.py"
   },
   {
     "id": "local",
     "title": "本机跑通两科授权和管理后台",
     "group": "完整复现",
     "path": "docs/06-reproduction/23-local.md",
-    "source": "apps/demo/server.cjs"
+    "source": "examples/local.cjs"
   },
   {
     "id": "launch",
     "title": "从空环境到发出第一条班群链接",
     "group": "完整复现",
     "path": "docs/06-reproduction/24-launch.md",
-    "source": "deploy/oray/build_entry.py"
+    "source": "tools/entries.py"
   }
 ]

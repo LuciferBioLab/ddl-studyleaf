@@ -30,7 +30,7 @@ async function check(engine, width) {
     await p.click('#toggleCover');
     const text = s => p.locator(s).innerText();
     const pick = i => p.locator('#choices button').nth(i).click();
-    await p.fill('#exam','2026-05-23');
+    await p.fill('#exam','2026-05-23');await p.dispatchEvent('#exam','change');
     assert.equal(await text('#days'),'距考试 3 天');
     assert.match(await text('#plan'),/建议练 2 题/);
     await pick(0);
@@ -57,9 +57,9 @@ async function check(engine, width) {
     assert.equal(await text('#review span'),'0');
     await p.click('#next');
     assert.equal(await text('#next'),'继续做新题');
-    await p.fill('#exam','2026-05-20');
+    await p.fill('#exam','2026-05-20');await p.dispatchEvent('#exam','change');
     assert.equal(await text('#days'),'今天考试');
-    await p.fill('#exam','2026-05-19');
+    await p.fill('#exam','2026-05-19');await p.dispatchEvent('#exam','change');
     assert.equal(await text('#days'),'考试日期已过');
     const load = async (bytes,type) => {
       const event = p.waitForEvent('dialog');

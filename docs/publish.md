@@ -1,5 +1,7 @@
 # 从电脑上的 HTML 到可分享的复习页
 
+> 初版教程（v0.1）。新版操作和命令以仓库首页及新版运维手册为准。
+
 [首页](../README.md) · [开发教程](html.md) · [受保护课程部署手册](deployment.md) · [更新与回滚](materials.md)
 
 | 你准备给谁看 | 使用的文件 | 运行方式 |
@@ -31,7 +33,7 @@ npm start
 
 ## 2　发布可公开的练习
 
-首次在 Settings → Pages 选择 GitHub Actions。[主分支自动发布](../.github/workflows/pages.yml)复用[项目检查](../.github/workflows/checks.yml)，只上传构建后的公开站。也可手动重发。见 [Vercel 一键部署](02-deployment/07-vercel.md)、[Pages 配置](02-deployment/08-pages.md)和[花生壳 Drop 更新](02-deployment/09-drop.md)。打开部署记录中的实际网址，检查首页、自习室、刷新、导出及下载。回退时先审阅差异。
+首次在 Settings → Pages 选择 GitHub Actions。[主分支自动发布](../tools/build/site.cjs)复用[项目检查](../package.json)，只上传构建后的公开站。也可手动重发。见 [Vercel 一键部署](02-deployment/07-vercel.md)、[Pages 配置](02-deployment/08-pages.md)和[花生壳 Drop 更新](02-deployment/09-drop.md)。打开部署记录中的实际网址，检查首页、自习室、刷新、导出及下载。回退时先审阅差异。
 
 ```sh
 git log --oneline -- apps/study/index.html
@@ -70,18 +72,11 @@ sequenceDiagram
     end
 ```
 
-以下命令仅生成或校验本地示例。使用 Python 3.12 或更高版本。浏览器测试还需要在项目根目录安装上述 npm 依赖。
+安装[测试依赖](testing.md)后，先在本机验证科目登记与交付。
 
 ```sh
-python -m pip install -r requirements.txt
-python -B -m tools.materials.samples
-python -B -m tools.materials.source_check
-python -B -m tools.materials.materials
-python -B -m deploy.oray.build_entry im
-python -B -m deploy.oray.build_entry gyn
+python -B -X utf8 -m unittest discover -s tests -p "test_delivery.py"
 ```
-
-两科各有两道题，适配后合计 20 个受保护文件。生成的两个入口压缩包各自只含一个 `index.html`。默认链接的 `.invalid` 是不可用的占位域名，不能分发。
 
 **实际写云端前**，逐项执行[部署手册](deployment.md)中的环境核对、数据库迁移、本机密钥保管、函数与网关配置。原脚本面向 Windows 和特定云开发套餐，不能直接在任意主机上套用。先验证合成资料，线上真实资料保留在仓库外。
 

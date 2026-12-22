@@ -9,16 +9,16 @@
 ```js
 const lim=mac(key,'rate:'+ip);
    // One shared network: 300 learners x 2 subjects plus retry headroom.
-   // Only activation has a separate budget. The database still throttles incorrect codes.
-   if(!admin&&op==='activate')limited('activate:'+lim,720);
+   // Manual entry and name-only confirmation each have their own budget.
+   if(!admin&&(op==='activate'||op==='name'))limited(op+':'+lim,720);
    else limited(lim,250);
 ```
 
-720 给同一出口的 600 次激活留出重试空间，250 给其他操作。多个实例各有自己的计数器，不能当成全站精确上限。
+激活和姓名确认分别按每分钟 720 次计数，其余操作共享 250 次预算。多个实例各有自己的计数器，不能当成全站精确上限。
 
 ## 数据库按授权记录区分
 
-[数据库函数](../../backend/database/02-api.sql)先查卡记录，再组合操作、出口摘要和可选的卡 ID。下面这段依赖函数局部变量，不能单独运行。
+[数据库函数](../../db/02-api.sql)先查卡记录，再组合操作、出口摘要和可选的卡 ID。下面这段依赖函数局部变量，不能单独运行。
 
 ```sql
 insert into limits as t(k,until_at,n) values (op || ':' || (arg->>'lim') || coalesce(':'||c.id,''),ts+interval '5 min',1)
@@ -29,12 +29,13 @@ insert into limits as t(k,until_at,n) values (op || ':' || (arg->>'lim') || coal
 
 已签发码有独立的 `c.id`。查不到的码共同落到空后缀，换一个未知值也不会得到新预算。五分钟窗口过期后从 1 重计。登录的上限是 12，激活是 36。
 
-## 再测一种输入
+## 复测限流和多科授权
 
 ```bash
-python -B -m tests.integration.campus_examples
+npm run test:campus
+node --test tests/subjects.test.js
 ```
 
-先按第 23 章装好依赖。它用两套有版本号的合成课程复测，检查科目、版本和题量。若只有一层修改生效，对照第 16 章的成功计数，先定位是 36、250 还是其他错误。遇到 429 停止自动重试。
+第一条验证同一出口的激活与复访，第二条检查多科范围与共享名额。对照第 16 章的成功次数定位误拦位置。收到 429 后停止自动重试。
 
-[查看实现 · backend/functions/review-lab/index.js](../../backend/functions/review-lab/index.js) · [全部章节](../README.md)
+[查看实现 · functions/review-lab/index.js](../../functions/review-lab/index.js) · [全部章节](../README.md)

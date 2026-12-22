@@ -1,34 +1,28 @@
 # 在腾讯云 CloudBase 上准备隔离环境
 
-公开练习无需本章。以下操作围绕原项目用过的 CloudBase 服务，建议先跑第 23 章，确认合成课程正常再接云端。
+仅做公开自习室不需要云账户。先在第 23 章用合成课程走通发码与撤销。已有正式环境请先做[备份和恢复](../restore.md)，不要执行空库初始化。
 
-## 准备 Windows 工具
+## 安装与配置
 
-在[腾讯云开发控制台](https://console.cloud.tencent.com/tcb)核对账户，选择可用的隔离测试环境。如果需要新建，先看套餐和到期规则。原工具要求上海地域、体验套餐、PostgreSQL、云函数与存储，关闭自动续费及超额付费。若控制台已无同等免费套餐，保留本机成果，别盲目开通付费服务。
-
-安装 Node 24.11+、带 Tk 的 Python 3.12+。使用官方 CLI 登录当前账户。Windows 遇到命令包装器时按[部署附录](../deployment.md)设置官方 CLI 的 JS 入口。
+Windows 安装 Node.js 24、Python 3.14（带 Tk 和 py 启动器）和 Git。以下命令从仓库根目录执行，分别进入检查、依赖安装和配置菜单。
 
 ```powershell
-npm install -g @cloudbase/cli
-tcb login
-python -m pip install -r requirements.txt
-npm ci --ignore-scripts
-npx playwright install chromium webkit
+.\start.ps1 01
+.\start.ps1 02
+.\start.ps1 03
 ```
 
-## 只读检查
+02 选 Y 会安装锁定版本的管理工具和浏览器。03 回车只创建缺失的外部模板，再选 E 编辑。将 `envId`、`region` 和 `LAB_ORIGIN` 填入外部配置。学习来源只含 HTTPS 协议和主机，不带路径。真实值不要填到仓库示例里。
 
-从控制台 HTTP 访问服务复制学习来源。它不能带路径，末尾不加斜杠。下面的变量只存在于当前终端。
+## 核对目标
 
 ```powershell
-$env:REVIEW_GATE_ENV = Read-Host '隔离环境 ID'
-$env:REVIEW_GATE_ORIGIN = Read-Host '学习站 HTTPS 来源'
-$env:REVIEW_GATE_CONFIRM = Read-Host '再次核对并输入环境 ID'
-python -m tools.shared.cloud
+.\scripts\windows\登录腾讯云.cmd
+.\start.ps1 14
 ```
 
-核对返回的环境、地域、套餐到期时间、账期和用量。脚本拒绝配置差异时先核对 CLI 版本和实际套餐。不要把终端输出原样贴进公开问题。
+在官方页面登录后，14 输入 Y 进行只读检查。核对账户归属、地域、套餐、数据库及额度。若返回的环境或计费规则不符合预期，停止操作并检查控制台。测试环境须独立，平台有费用风险。
 
-[默认域名可能有访问中间页](https://docs.cloudbase.net/service/alias)。先在自己的设备实测，生产分发另行满足域名和平台要求。
+[云开发默认域名限制](https://docs.cloudbase.net/service/alias)会影响手机访问。先按[运维手册](../cloud.md)核对网关策略。
 
-[查看实现 · tools/shared/cloud.py](../../tools/shared/cloud.py) · [全部章节](../README.md)
+[查看实现 · tools/cloud.py](../../tools/cloud.py) · [全部章节](../README.md)

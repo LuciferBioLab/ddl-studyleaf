@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>协管工作台 · DDL StudyLeaf</title>
+<style>/*UI*/
+.shell{max-width:780px}.brand svg{width:32px;height:32px}#locked{max-width:440px;margin:9vh auto 0}#login label{margin-top:18px}#login input{font-size:16px}#login .small{margin-bottom:0}.identity{margin:28px 0 20px;overflow-wrap:anywhere}.identity h1{margin-bottom:6px}.scope{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.hint{font-size:.88rem;color:var(--dim);margin-top:8px}.card h2{margin-bottom:10px}.query{display:flex;gap:10px;align-items:end}.query label{min-width:0;flex:1}.query input{min-height:48px;font-size:16px}.query button{min-height:48px}.grid>*{min-width:0}.result{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;overflow-wrap:anywhere}#detail code{font-weight:650;font-size:1.06rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.field{background:var(--bg);padding:10px 14px;border-radius:10px}.field b{display:block;font-size:1rem}#issued{border-color:#95c6b9}#fresh,#original{width:100%;font:600 clamp(.86rem,3.8vw,1.13rem) ui-monospace,Consolas,monospace;color:var(--green);padding:12px 8px;letter-spacing:0;text-align:center;background:#f3faf7}.device{padding:12px 0;border-bottom:1px solid var(--line)}.device button{min-height:40px;font-size:.87rem}.devices{margin:18px 0}.device small{display:block}.expiry{margin-top:16px}.expiry input{display:block;max-width:100%;min-width:0}.expiry label{flex:1;min-width:0}.expiry button{align-self:end}.paused{background:#fff0ed;color:#8f2920}.entry{margin-top:14px}#query{font-family:system-ui,sans-serif}.danger{border-color:#eed6d1}#detail:empty{display:none}
+@media(max-width:540px){.shell{padding-left:14px;padding-right:14px}.card{padding:16px}.brand{font-size:.97rem}.brand svg{display:none}.query{gap:7px}.query button{padding:10px 13px}.grid{grid-template-columns:1fr}.grid input[type=date]{display:block;min-width:0;width:100%}.fields{gap:7px}.field{padding:9px}.expiry{align-items:stretch;flex-direction:column}.expiry button{align-self:stretch}#locked{margin-top:6vh}#bye{font-size:.88rem;padding:8px 11px}.entry button{font-size:.87rem;padding:9px 10px}}
+.oneCourse{min-width:0;border:0;margin:0;padding:0}.oneCourse legend{font-size:.87rem;color:var(--dim);padding:0}#subject{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}#subject label{display:flex;align-items:center;gap:8px;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;cursor:pointer;overflow-wrap:anywhere;color:var(--ink)}#subject label:has(:checked){color:var(--green);background:var(--mint);border-color:var(--green);font-weight:650}#subject input{width:18px;height:18px;min-height:0;flex:none;margin:0;accent-color:var(--green)}
+@media(max-width:560px){#issue .grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main class="shell">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M5 18h6l4-10 5 20 4-10h7" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>DDL StudyLeaf <span class="tag">协管</span></div><button hidden id="bye">安全退出</button></header>
+<div class="notice" role="status" id="message"></div>
+<section id="locked" hidden><form class="card" id="login" autocomplete="off"><p class="eyebrow">协管工作台</p><h1>协管员登录</h1><p>使用主管分配的个人账号和专用登录码。</p>
+<label>账号名称<input id="name" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="24" required placeholder="请输入账号名称"></label>
+<label>专用登录码<input id="secret" type="password" maxlength="80" autocomplete="off" spellcheck="false" autocapitalize="off" required placeholder="粘贴专用登录码"></label>
+<button id="signIn" class="primary wide">登录工作台</button><p class="small">登录状态最长保留 2 小时。登录码遗失时，请联系主管重置。</p></form></section>
+<section id="desk" hidden>
+<div class="identity"><p class="eyebrow" id="account"></p><h1>协管工作台</h1><div class="scope" id="scope"></div><div class="small" id="info"></div></div>
+<details class="card" id="issuePanel" hidden><summary>＋　发放单个激活码</summary>
+<form id="issue"><div class="grid"><fieldset class="oneCourse"><legend>授权科目（单选）</legend><div id="subject"></div></fieldset><label>有效至（北京时间）<input type="date" id="until" required></label></div>
+<p class="hint" id="budget"></p><button id="generate" class="primary">生成激活码</button></form></details>
+<section id="issued" class="card" hidden><h2>新激活码</h2><div class="small" id="freshId"></div><input id="fresh" aria-label="新激活码" readonly autocomplete="off" spellcheck="false"><p class="hint">请立即保存并只交给对应学生。2 分钟后自动清空显示。</p><div class="actions"><button class="primary" id="copyFresh">复制激活码</button><button id="clearFresh">已保存，清空</button></div></section>
+<section class="card"><h2>查询单条授权</h2><form class="query" id="search" autocomplete="off"><label>激活码或 12 位授权编号<input id="query" type="text" required maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="粘贴完整激活码或编号"></label><button id="find" class="primary">查询</button></form>
+<p class="hint">仅查询你负责的单科授权，不显示学生姓名。多科码由主管处理。</p>
+<div id="detail" class="result" hidden></div></section>
+<footer>请勿共享账号或保存他人的激活码。使用公共设备后请安全退出。</footer>
+</section></main><script nonce="%%NONCE%%">
+'use strict';
+/*ASSIST_UI*/
+const endpoint='/review-lab/api/assist/';
+const states={active:'可用',frozen:'已冻结',revoked:'已撤销'};
+let profile=null,newTimer,revealTimer;
+const can=right=>profile.rights.includes(right);
+function clearFresh(){clearTimeout(newTimer);$('fresh').value='';$('freshId').textContent='';$('issued').hidden=true;budget()}
+function clearCard(){clearTimeout(revealTimer);$('detail').hidden=true;$('detail').replaceChildren()}
+function wipe(){
+ profile=null;clearFresh();clearCard();$('login').reset();$('secret').value='';$('search').reset();$('issue').reset();$('subject').replaceChildren();
+ $('issuePanel').open=false;$('issuePanel').hidden=true;for(const id of ['account','scope','info','budget'])$(id).textContent='';
+}
+function budget(){if(!profile)return;const left=Math.max(0,profile.quota-profile.issued);$('budget').textContent=`还可发 ${left} 个，累计上限 ${profile.quota} 个。每码 3 个浏览器名额。`;$('generate').disabled=left===0||!$('issued').hidden}
+function show(me){
+ unlock(me.ttl);profile=me;$('account').textContent='当前账号　/　'+me.name;
+ $('scope').replaceChildren(...me.subjects.map(k=>node('span',courses[k],'badge')));
+ $('info').textContent=`协管有效至 ${fmt(me.expires)}（北京时间） · 单条查询${me.rights.length?'、'+words(me.rights,grants):''}`;
+ $('issuePanel').hidden=!can('issue');
+ $('subject').replaceChildren(...me.subjects.map((x,i)=>{
+  const option=node('label'),radio=node('input');radio.type='radio';radio.name='course';radio.value=x;radio.required=true;radio.defaultChecked=i===0;
+  option.append(radio,node('span',courses[x]));return option;
+ }));
+ $('until').min=today();$('until').max=isoDate(me.expires);$('until').value=$('until').max;budget();
+}
+async function load(){try{show(await api('me'))}catch(e){lock();if(!e.message.startsWith('协管登录'))throw e}}
+function field(label,text){const el=node('div',undefined,'field');el.append(node('small',label),node('b',text));return el}
+async function find(query){clearCard();const item=await api('find',{query});render(item)}
+function render(item){
+ const {id,state,subject,until_at:until}=item;
+ const root=$('detail');root.hidden=false;
+ const top=node('div',undefined,'row split'),expired=until&&Date.parse(until)<=Date.now();
+ top.append(node('code',id),node('span',state==='active'&&expired?'已过期':states[state],state==='active'&&!expired?'badge':'badge paused'));
+ const grid=node('div',undefined,'fields');grid.append(field('科目',courses[subject]),field('有效至',until?isoDate(until):'永久'),field('绑定浏览器',`${item.bound} / ${item.slots}`),field('剩余换绑',item.swaps_left+' 次'));
+ root.append(top,grid);if(state==='revoked'){root.append(node('p','已永久撤销，不能再修改。','small'));return}
+ async function act(op,question,args={}){
+  if(!confirm(`${courses[subject]} · ${id}\n${question}`))return;
+  await api(op,{id,...args});clearCard();message('操作已完成。');await find(id);
+ }
+ const actions=node('div',undefined,'actions entry');root.append(actions);
+ if(can('freeze')){
+  const active=state==='active';const toggle=button(active?'冻结':'解冻','state',()=>act(active?'freeze':'unfreeze',active?'确认冻结？现有学生登录将失效。':'确认解冻？学生下次需重填姓名，期限不会延长。'),active?'danger':'soft');toggle.id='toggleState';actions.append(toggle);
+ }
+ if(can('reveal')&&item.saved){
+  const holder=node('div'),btn=button('查看原码','reveal',async()=>{
+   if(holder.childElementCount){hide();return}
+   const r=await api('reveal',{id});if(!root.contains(btn))return;
+   const code=node('input');code.readOnly=true;code.id='original';code.setAttribute('aria-label','完整激活码');code.value=r.code;
+   holder.append(code,node('small','仅交给对应学生。30 秒后自动隐藏。'));btn.textContent='隐藏原码';revealTimer=setTimeout(hide,30000);
+  });
+  function hide(){clearTimeout(revealTimer);holder.replaceChildren();btn.textContent='查看原码'}
+  btn.id='reveal';actions.append(btn);root.append(holder);
+ }
+ if(can('unbind')&&item.devices?.length){
+  const list=node('section',undefined,'devices');list.append(node('h2','绑定设备'));
+  for(const device of item.devices){
+   const row=node('div',undefined,'row split device'),title=node('div',device.label);title.append(node('small','绑定于 '+fmt(device.bound)));
+   const unbind=button('解绑','unbind',()=>act('unbind',`解绑 ${device.label}？将扣 1 次换绑机会。`,{device:device.id}));unbind.disabled=item.swaps_left<1;row.append(title,unbind);list.append(row);
+  }
+  const reset=button('重置所有绑定','reset',()=>act('reset',`解绑全部 ${item.bound} 个浏览器？将扣 ${item.bound} 次换绑机会。`),'danger');reset.id='reset';reset.disabled=item.swaps_left<item.bound;
+  list.append(node('p','每解绑 1 个浏览器扣 1 次换绑机会，次数不足请联系主管。','hint'),reset);root.append(list);
+ }
+ if(can('extend')&&until&&Date.parse(until)<Date.parse(profile.expires)){
+  const row=node('div',undefined,'row expiry'),label=node('label','延长至（北京时间）'),date=node('input');date.type='date';date.min=isoDate(Math.max(Date.now(),Date.parse(until)+1));date.max=isoDate(profile.expires);date.value=date.max;
+  const extend=button('确认延期','extend',()=>{if(!date.value||!date.checkValidity()||Date.parse(deadline(date.value))<=Date.parse(until))throw Error('请选择新的有效日期。');return act('extend',`延长至 ${date.value} 当日结束？`,{until:deadline(date.value)})},'soft');extend.id='extend';label.append(date);row.append(label,extend);root.append(row);
+ }
+ root.append(button('清空查询结果','clear',clearCard));
+}
+bind('login',async()=>{const name=$('name').value.trim(),secret=$('secret').value.trim();$('secret').value='';show(await api('login',{name,secret}))});
+bind('search',async()=>{const query=$('query').value.trim();$('query').value='';await find(query)});
+$('query').oninput=clearCard;
+bind('issue',async()=>{
+ if(!$('issued').hidden)throw Error('请先保存上次发放的激活码并清空显示。');
+ const subject=$('issue').elements.course.value,date=$('until').value;
+ if(!confirm(`为${courses[subject]}生成 1 个激活码？\n有效至 ${date}，占用 1 个发码额度。`))return;
+ const r=await api('issue',{subject,until:deadline(date)});
+ profile.issued++;$('fresh').value=r.code;$('freshId').textContent=`${courses[subject]} · ${r.id} · 有效至 ${date}`;
+ $('issued').hidden=false;budget();newTimer=setTimeout(clearFresh,120000);$('issued').scrollIntoView({block:'nearest'});
+});
+bind('copyFresh',()=>copyText($('fresh')));bind('clearFresh',clearFresh);init();
+</script></body></html>

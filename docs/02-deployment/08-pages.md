@@ -4,7 +4,7 @@
 
 ## 首次启用
 
-仓库 Settings → Pages → Build and deployment 选择 GitHub Actions。Fork 还要在 Actions 中启用工作流。检查默认分支为 main。首次也可以在 Actions 手动运行发布流程。
+仓库 Settings → Pages → Build and deployment 选择 GitHub Actions。Fork 还要在 Actions 中启用工作流。检查默认分支为 main。启用后可以在 Actions 手动运行发布流程。未启用时，工作流仍会构建并提示“已构建但未发布”，发布任务会跳过。请以部署记录及实际访问结果为准。
 
 ```yaml
 on:
@@ -26,4 +26,4 @@ npm run test:links
 
 工作流变绿但看到旧页，核对部署环境中的提交和地址。若线上验证失败，查看发布摘要并回退引入问题的提交，合并修复后触发重发。构建阶段失败时，线上版本保持原样。
 
-[查看实现 · .github/workflows/pages.yml](../../.github/workflows/pages.yml) · [全部章节](../README.md)
+[查看实现 · tools/build/site.cjs](../../tools/build/site.cjs) · [全部章节](../README.md)

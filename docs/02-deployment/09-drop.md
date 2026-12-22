@@ -24,13 +24,12 @@ hsk-cli file-hosting update ./apps/study/index.html --resource-id $id --dry-run
 
 ## 换成受保护课程
 
-先完成第 12 至 14 章。把 `REVIEW_GATE_ORIGIN` 设为自己的学习来源，运行下面的入口打包命令。包内只能有一个入口 HTML。向下核对科目、同窗口链接、旧进度导出，默认的 `.invalid` 不可分发。
+先在[外部配置](../cloud.md)核对学习来源，并按第 12 至 14 章完成授权部署。从仓库根目录启动入口菜单。
 
 ```powershell
-python -m deploy.oray.build_entry im
-python -m deploy.oray.update im --resource-id $id
+.\start.ps1 06
 ```
 
-第二步默认预演，确认资源后附加 `--apply` 才进入 CLI 更新。资料仍放在私有存储。若旧站受限，暂停更新并联系平台核查，不能把受限课件重新传到公开站。迁移域名前先在原浏览器导出记录。
+选 4 并核对科目，程序在仓库外的 `exports` 目录生成仅含 `index.html` 的 ZIP，不会自动上传。先查看文件内容，确认链接指向正确科目，再交给托管平台。选 3 仅修改本机映射，不会改远端资源或重新发码。保留旧地址前要核实旧站已不能匿名下载原资料。迁移域名前先在原浏览器导出进度。
 
-[查看实现 · deploy/oray/update.py](../../deploy/oray/update.py) · [全部章节](../README.md)
+[查看实现 · tools/onboard.py](../../tools/onboard.py) · [全部章节](../README.md)

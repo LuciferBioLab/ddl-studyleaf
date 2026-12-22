@@ -9,7 +9,10 @@ const web = (name) => read('apps/website/' + name);
 const repo = 'https://github.com/LuciferBioLab/ddl-studyleaf';
 const deploy = 'https://vercel.com/new/clone?repository-url=' + encodeURIComponent(repo);
 const chapters = JSON.parse(read('docs/navigation.json'));
+const manuals = ['start', 'cloud', 'restore', 'support'];
 const refs = [
+  ...manuals,
+  'historical',
   'study',
   'html',
   'publish',
@@ -29,7 +32,7 @@ const pages = [
     title: read('docs/' + id + '.md')
       .split('\n')[0]
       .slice(2),
-    group: '参考附录',
+    group: manuals.includes(id) ? '2.1 操作手册' : '参考附录',
     path: 'docs/' + id + '.md',
   })),
 ];
@@ -47,6 +50,7 @@ const assets = [
   'gate.png',
   'lesson.png',
   'cover.png',
+  'activation.png',
 ];
 for (const name of assets) files.set('assets/' + name, fs.readFileSync('docs/assets/' + name));
 const asset = (name, offline) => {
@@ -207,7 +211,7 @@ files.set(
   layout(
     '完整教程',
     '../',
-    `<main class="wrap"><b class="line">开发实战　 /　 24 章</b><h1>从一张 HTML 到全班的自习室</h1><p>按顺序做一个自己的项目，或用搜索直接跳到出问题的那一步。</p><div class="grid">${directory('../')}</div></main>`,
+    `<main class="wrap"><b class="line">开发实战　 /　 24 章</b><h1>从一张 HTML 到全班的自习室</h1><p>第一次运行 2.1？从 <a href="./ref-start/">Windows 快速上手</a> 开始。已有环境先读 <a href="./ref-restore/">换机与恢复</a>。</p><div class="grid">${directory('../')}</div></main>`,
   ),
 );
 files.set(

@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>临床医学 · 复习室</title><style>/*UI*/
+body{background:radial-gradient(ellipse at 50% 0%,#e2f0eb,transparent 65%),var(--bg);min-height:100vh}
+#page{max-width:504px;padding-top:clamp(24px,7vh,90px);padding-bottom:32px}header{margin:0 3px 22px}.tag{border-radius:18px;background:#ffffff85;padding:3px 11px;color:var(--dim);font-size:.8rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px 24px 0 0;padding:30px 30px 49px;background:linear-gradient(112deg,#0b403f,#116257);color:white}
+.hero svg{position:absolute;z-index:-1;right:0;bottom:13px;width:42%;height:auto}.hero p{display:flex;align-items:center;gap:9px;margin:0 0 9px;font-size:.93rem;letter-spacing:.08em;color:#d5f1e8;font-weight:550}.hero p:before{content:'';width:18px;height:2px;background:#f1c482}
+.hero h1{font-size:1.95rem;letter-spacing:.02em;margin:0;line-height:1.35}.login{margin:-19px 0 0;border-radius:20px;position:relative;padding:27px 29px 23px;box-shadow:0 12px 35px #143d330b}
+.login label{font-size:1rem;color:var(--ink);font-weight:650}.login input{margin:10px 0 0;min-height:52px;border-color:#c7d9d4;background:#fbfdfc}.login input:focus{background:white;outline:2px solid #16766c;outline-offset:0}.login input::placeholder{color:#708580;letter-spacing:0}
+#activate .note-label{margin-top:14px;display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:.94rem}#activate .note-label small{font-weight:600;font-size:.8rem;color:var(--dim)}#codeField[hidden]+.note-label{margin-top:0}#nickname{min-height:46px;margin-top:7px;font-size:16px}#nickname::placeholder{font-size:.88rem}
+#nameError,#nameNotice{font-weight:700;color:#b42332;font-size:.86rem;line-height:1.6}#nameError:not(:empty){margin-top:6px;font-size:1rem}#nameNotice{background:#fff4f3;padding:9px 12px;margin-top:12px;border-radius:10px}#nickname[aria-invalid=true]{border-color:#b42332;outline-color:#b42332}
+#activate button{gap:12px;border-radius:12px}#activate button:not(:disabled)::after{content:'→';font-size:1.24rem;line-height:1}#activate button:active{filter:brightness(.92)}
+.login .small{margin:13px 0 0}.remember{text-align:center;font-size:.82rem}.author{border-top:1px solid var(--line);padding-top:17px;margin-top:20px;font-size:.88rem;color:var(--dim)}
+#portal:not([hidden])~.author{display:none}
+details{margin:21px 5px;color:var(--dim);font-size:.9rem}summary{color:#345b57;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:0 4px}summary::-webkit-details-marker{display:none}summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:3px}details[open] summary::after{transform:rotate(225deg)}
+#portal .btn{justify-content:space-between}.btn span{font-weight:400;font-size:.85rem}footer{text-align:center;color:#607976}
+@media(max-width:440px){#page{padding-top:clamp(22px,5vh,48px)}header{margin-bottom:18px}.hero{padding:24px 22px 43px}.login{padding:22px 19px 20px}.hero h1{font-size:1.65rem}.hero p{font-size:.88rem}.code{letter-spacing:0}details{margin:14px 2px}footer{margin-top:16px}}
+@media(max-width:370px){.login{padding:18px 15px}.hero h1{font-size:1.45rem}.hero svg{width:38%}.author{font-size:.82rem}.brand{font-size:.91rem}.remember{font-size:.75rem}}
+</style></head><body data-name-only="" data-error="" data-subject="" data-transient=""><main class="shell" id="page">
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M8 12q6-2 12 2 6-4 12-2v16q-6-2-12 2-6-4-12-2z M20 14v16" stroke="#fff" stroke-width="1.9"/><path d="M23 7h5m-2.5-2.5v5" stroke="#a7e8c6" stroke-width="2"/></svg>DDL StudyLeaf</div><span class="tag">期末复习</span></header>
+<section class="hero">
+<svg viewBox="0 0 180 132" fill="none" aria-hidden="true">
+ <defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0H14" stroke="#a6dccc" stroke-opacity=".16"/></pattern></defs>
+ <circle cx="116" cy="69" r="83" fill="url(#grid)"/><circle cx="116" cy="69" r="57" stroke="#91c9bc" stroke-opacity=".25"/>
+ <g transform="rotate(10 106 70)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M81 30h55a5 5 0 0 1 5 5v77H82q-10 0-10-9V39q0-9 9-9Z" stroke="#99cfbf" fill="#124d48" stroke-width="1.5"/>
+  <path d="M138 101H81q-7 0-7 5t7 5h57Z" fill="#9acbbf"/><path d="M83 106h55" stroke="#316c62"/>
+  <path d="M73 103V33q0-8 9-8h53a4 4 0 0 1 4 4v69H82q-7 0-9 5Z" fill="#277967" stroke="#b7e3d5" stroke-width="1.5"/>
+  <path d="M83 26v72m3-72v71" stroke="#9ed3c5" stroke-opacity=".75"/><path d="M103 42h16m-8-8v16" stroke="#c6eee1" stroke-width="4"/>
+  <path d="M102 103v16l6-4 6 4v-16" fill="#efbd77"/>
+ </g>
+ <path d="M11 73H53l6-8 6 13 5-5h20l6-14 8 29 8-21 5 6h48" stroke="#f7ce90" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="11" cy="73" r="2.7" fill="#f7ce90"/><path d="M48 35h10m-5-5v10m106 53h8m-4-4v8" stroke="#bde4d8" stroke-width="1.7" stroke-linecap="round"/>
+</svg><p>内科学　·　妇产科学　·　妇科2</p><h1 id="title">激活学习权限</h1></section>
+<section class="card login"><div id="loading" role="status">正在确认登录状态…</div>
+<form id="activate" hidden autocomplete="off"><div id="codeField"><label for="code">激活码</label><input class="code" required name="code" id="code" maxlength="50" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="输入或粘贴激活码" enterkeyhint="next"></div>
+<label class="note-label" for="nickname">年级＋专业＋姓名<small>必填</small></label>
+<input id="nickname" type="text" required aria-describedby="nameError nameNotice" maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="例如：23临床张三">
+<div id="nameError" role="alert"></div>
+<div id="nameNotice">此信息仅用于核对授权。请按课程管理员的要求填写。</div>
+<button class="primary wide" type="submit">激活并进入</button><p class="small remember" id="rememberText">下次自动登录，请勿在公共设备上激活。</p></form>
+<div id="portal" hidden><p class="small" id="duration"></p><a id="im" class="btn primary wide" href="/review-lab/book/im/index.html">内科学<span>进入复习　→</span></a><a id="gyn" class="btn primary wide" href="/review-lab/book/gyn/index.html">妇产科学<span>进入复习　→</span></a><a id="gyn2" class="btn primary wide" href="/review-lab/book/gyn2/index.html">妇科2<span>进入复习　→</span></a><!--SUBJECT_LINKS--><hr><div class="row split"><small>退出不会释放浏览器名额。</small><button id="logout">退出登录</button></div></div>
+<button id="retry" class="primary wide" hidden>重新尝试</button><p class="err" role="alert" id="error"></p>
+<div class="author">如无法进入，请联系课程管理员。</div></section>
+<details id="help"><summary>换了浏览器或激活失败怎么办？</summary><p>请先回到激活时使用的浏览器。换网络不影响授权；微信、系统浏览器以及不同的浏览器资料通常会分别占用名额。清除网站数据也可能被识别为新浏览器。</p><p>需要更换时，请联系管理员审核。不要发送完整激活码。</p></details>
+<footer>仅限本人学习使用</footer></main>
+<script nonce="%%NONCE%%">
+'use strict';const $=id=>document.getElementById(id),form=$('activate'),portal=$('portal');
+function device(){try{let v=localStorage.getItem('rl-browser-v1');if(!/^[0-9a-f]{64}$/.test(v||'')){v=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');localStorage.setItem('rl-browser-v1',v);if(localStorage.getItem('rl-browser-v1')!==v)throw Error()}return v}catch{throw Error('当前浏览器无法保存登录状态，请开启网站存储并退出无痕模式。')}}
+const {subject,transient,error}=document.body.dataset;
+const payload=subject?{subject}:{};
+async function api(op,value={}){
+ for(let i=0;i<2;i++){
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);
+  try{
+   const res=await fetch('/review-lab/api/'+op,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({...payload,...value}),signal:ctrl.signal});
+   if(res.status>=500)throw Error();
+   const d=await res.json();if(!res.ok||d.error)throw Object.assign(Error(d.message),{reason:d.error||'input'});return d;
+  }catch(e){if(e.reason)throw e;if(i)throw Error('网络暂时不可用，请重试。')}
+  finally{clearTimeout(timeout)}
+ }
+}
+const nameField=$('nickname'),submit=form.querySelector('button');
+let composing=false,nameOnly=false;
+function nameError(text){
+ $('nameError').textContent=text;nameField.setAttribute('aria-invalid',String(!!text));return !text;
+}
+function validateName(final){
+ const name=nameField.value.replace(/[ \u3000]/g,'');
+ if(/[a-z]/i.test(name.normalize('NFKC')))return nameError('请使用中文填写专业和姓名，不要输入英文字母。');
+ if(final){
+  const rest=name.replace(/^(?:20\d{2}|\d{2})级?/,'');
+  if(rest===name||!/^\p{Script=Han}{4,}(?:·\p{Script=Han}+)*$/u.test(rest))return nameError('请按年级＋专业＋中文姓名填写，例如：23临床张三。');
+ }
+ return nameError('');
+}
+nameField.addEventListener('compositionstart',()=>{composing=true});
+nameField.addEventListener('compositionend',()=>{composing=false;validateName(false)});
+nameField.addEventListener('input',e=>{if(!composing&&!e.isComposing)validateName(false)});
+function show(data,msg='',only=false){
+ nameOnly=only;$('codeField').hidden=$('code').disabled=$('rememberText').hidden=only;
+ $('code').required=!only;submit.textContent=only?'保存并进入':'激活并进入';
+ $('title').textContent=data?'选择复习科目':only?'完善姓名':'激活学习权限';
+ $('loading').hidden=true;form.hidden=!!data;$('error').textContent=msg;
+ if(!portal)return;
+ portal.hidden=!data;
+ if(data){$('duration').textContent=data.label+'　·　'+(data.until?'有效至 '+new Date(data.until).toLocaleString('zh-CN'):'授权不设截止日');const allowed=data.subject==='all'?['im','gyn']:data.subject.split('+');for(const link of portal.querySelectorAll('a'))link.hidden=!allowed.includes(link.id)}
+}
+function retry(text,action){$('loading').hidden=true;form.hidden=true;$('error').textContent=text;$('retry').hidden=false;$('retry').onclick=()=>{$('retry').hidden=true;action()}}
+async function init(){
+ if(transient){
+  const u=new URL(location.href);const repeated=u.searchParams.has('retry');u.searchParams.set('retry','1');
+  if(!repeated&&transient==='auto')return location.replace(u.href);
+  return retry(error,()=>location.reload());
+ }
+ if(subject)return show(null,error,document.body.dataset.nameOnly==='yes');
+ try{show(await api('check'))}catch(e){if(!e.reason)return retry(e.message,init);if(e.reason==='profile_required')return show(null,'',true);show(null,e.reason==='session'?'':e.message)}
+}
+form.onsubmit=async e=>{
+ e.preventDefault();if(submit.disabled||composing)return;
+ $('error').textContent='';if(!validateName(true)){nameField.focus();return}
+ submit.disabled=true;submit.textContent='正在验证…';
+ try{
+  const nickname=nameField.value;
+  const r=nameOnly?await api('name',{nickname}):await api('activate',{device:device(),code:$('code').value,nickname});
+  $('code').value=nameField.value='';
+  if(subject){submit.textContent='正在进入…';location.reload();return}
+  if(nameOnly)await init();else show(r);
+ }catch(err){
+  if(err.reason==='not_pending'){location.reload();return}
+  if(['english','nickname','rename_required'].includes(err.reason)){nameError(err.message);nameField.focus()}
+  else show(null,err.message,nameOnly&&(!err.reason||err.reason==='limit'));
+  if(err.reason==='full')$('help').open=true;
+ }finally{submit.disabled=false;submit.textContent=nameOnly?'保存并进入':'激活并进入'}
+};
+if($('logout'))$('logout').onclick=async()=>{try{await api('logout');show(null)}catch(e){if(e.reason==='session')show(null);else $('error').textContent=e.message}};
+init();
+</script></body></html>

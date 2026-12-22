@@ -13,6 +13,7 @@
 验证方式也变了：把真正的 SQL 函数和 HTTP 处理器搬到本机，使用临时数据库、合成资料和回环地址。300 个模拟学习者，每人两科，分 12 批生成 600 个码，顺序完成 600 次激活和 600 次复访。再验证第 4 个浏览器、换绑耗尽、撤销和未知码限制。
 
 [运行这项实验](../../tests/integration/campus.cjs) 只需要 `npm run test:campus`。它能证实规则没有误伤这一组合法顺序请求，**不能证明云端能承受 300 人同一秒打开页面**。并发、存储带宽、网关限频和套餐用量是不同问题。
+
 ## 在本机复算
 
 ```bash
@@ -20,7 +21,7 @@ npm ci --ignore-scripts
 npm run test:campus
 ```
 
-把结果和[存档 JSON](../evidence/campus-local.json)对照。输出的关键字段如下。
+把结果和[存档 JSON](../historical.md)对照。输出的关键字段如下。
 
 ```json
 {"people":300,"uniqueCodes":600,"activations":600,"returnPages":600,

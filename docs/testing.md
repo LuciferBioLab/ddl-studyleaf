@@ -1,44 +1,37 @@
 # 验证手册与测试证据
 
+> 先跑本版测试，再对照历史样本。
+
 [首页](../README.md) · [开发复盘](retrospective.md) · [授权架构](architecture.md)
 
 这里有两类结果：**用这个开源包可以重跑的本机实验**，以及**原工程在特定时间的历史观察**。开源版没有真实域名、完整题库或线上密钥。历史性能可以离线复算，不能靠演示卡片重现真实网页的网络时延。
 
-## 一、重跑公开版
+## 一、在 2.1 候选版上复验
 
-环境：Node.js 24.11+、npm；资料工具需要 Python 3.12+、Pillow 与 httpx。建议使用单独的 Python 虚拟环境。以下命令从仓库根目录执行。Windows 可把 `python` 换成 `py -3`；终端编码有问题可加 `-X utf8`。首次安装会下载依赖和测试浏览器，之后测试不需要接触真实站点。不要用 `python -O` 关闭断言。
+Node.js 24、Python 3.14。请从仓库根目录执行，Windows 也可使用菜单 02 → Y 安装，再用 15 跑测试。
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
-python -m pip install -r requirements.txt
-npx playwright install chromium webkit
+npm ci --ignore-scripts
+python -m pip install -r requirements.lock
+npx --no-install playwright install chromium webkit
+npm run verify
+python -B -X utf8 -m unittest discover -s tests
+python -B tools/verify/verify_package.py
 ```
 
-在 Linux 上请另外满足 Playwright 对运行库的要求。可以设 `REVIEW_CHROMIUM` 改用本机 Chrome；WebKit 仍需 Playwright 对应版本。运行前清除云环境变量，避免误将自己环境的地址写入本地演练。浏览器测试使用隔离上下文、回环地址或本机拦截的虚拟域名。
-
-| 命令 | 本次公开版验证 | 证明的范围 |
+| 范围 | 命令 | 观察结果 |
 |---|---|---|
-| `npm test` | 15 项通过 | 激活码、字段、备份完整性、CSV、安全响应、会话续期、ETag 前校验、真实 SQL 演示闭环 |
-| `python -B -m unittest discover -s tests -p "test_*.py"` | 22 项通过 | 解析、资料关系、退役 ID、输入限制、单页更新、入口打包、指针失败复原等 |
-| `npm run test:campus` | 两科各 300 张，激活和复访各 600 次 | 临时 SQL，同一网络出口，顺序测试；[JSON](evidence/campus-local.json) |
-| `python -B -m tests.integration.campus_examples` | 切换为两份带版本号的合成首页再验证 | 使用不同输入重复同一实验，核对内容版本和题数；[JSON](evidence/campus-examples.json) |
-| `npm run test:ui` | 4 组激活布局、2 组管理交互、2 组完整演示 | Chromium 和 WebKit 运行本机页面，无真实账号 |
-| `python -B -m tests.browser.entry_progress` | 两科 × 两种浏览器 | 两个合成包共 20 个受保护文件，分别检查匿名、跨科、授权；4 组旧进度导出、新页导入、关闭重访、改 HTML、回滚 |
-| `python -B -m tools.verify.compare` | 输出 9 行历史中位数 | 只读脱敏数据，不联网、不跑压测 |
+| HTTP 服务、SQL 和授权 | `npm test` | 主管、协管、多科范围、旧双科兼容、冻结解冻、状态变更 |
+| 共享出口 | `npm run test:campus` | 300 个模拟学习者，600 次激活和 600 次复访，按顺序执行 |
+| 授权界面 | `npm run test:ui` | Chromium 和 WebKit 中动态科目、作答、进度、更新、回滚与名额 |
+| 公开站 | `npm run build` 后运行 `npm run test:links` 和 `npm run test:docs` | 路径、静态产物、搜索、离线阅读及下载 |
+| 管理工具 | `python -B -m unittest discover -s tests` | 模板、单页打包、版本快照及密钥迁移。系统密钥库测试只在 Windows 执行 |
 
-原始快照使用 Windows，Node 24.x、Python 3.14、Chrome 与 Playwright WebKit。`npm test` 会故意模拟依赖失败；日志中可能出现 `dependency failure`，看测试结尾失败计数与退出码判断。浏览器启动异常时先核对安装位置、可执行文件和本机可用资源，不要把测试失败当成功。常规检查工作流只包含不依赖浏览器的子集。新增的[公开自习室发布](publish.md)为独立手动任务。新增页面用 `npm run test:study` 验证。
-
-### 判断测试适用范围
-
-- [server.test.js](../tests/unit/server.test.js) 控制时间和依赖，模拟第 31 天、短签名过期以及断网。它并没有真的等待 31 天；不能保证浏览器永不清理凭证。
-- [demo.test.js](../tests/unit/demo.test.js)、[demo-browser.cjs](../tests/browser/demo-browser.cjs) 与 [campus.cjs](../tests/integration/campus.cjs) 使用实际 SQL 和 HTTP 逻辑。后者的 `people` 是模拟标记数，不是同时打开的浏览器数。两套校园网结果是重复实验，不应相加成用户规模。
-- [whole.cjs](../tests/browser/whole.cjs) 用本机替身遍历文件并检查界面；[entry-progress.cjs](../tests/browser/entry-progress.cjs) 在内存中提供两个不同来源，观察本地数据。它们不验证真实托管平台。
-- [test_release.py](../tests/unit/test_release.py) 让发布后检查主动失败，并模拟远端对象存储和数据库指针；断言仅一个变化文件加清单、原指针和原快照恢复。并非真实云端灾难恢复演练。
-- 公开截图来自 `node tests/browser/demo-browser.cjs docs/assets`。此命令可覆盖三张本机截图；只用合成数据，截取管理员页面时排除授权列表。封面为另外排版的静态图。
+`npm run verify` 已包含上表的 Node 测试、站点构建与自习室测试。只用合成数据，不在真实分享页批量测试。仓库克隆后还可运行 `python -B scripts/check.py` 检查 Git 索引中的私有路径与高风险字符串。仍需人工检查新增内容和截图。
 
 ## 二、原工程的历史计时
 
-来源：[timings.json](evidence/timings.json)。三种环境 × 三条路径 × 每组五次，共 45 组页面采样，每组记录首页、打开首题、点击作答三个时长；另有 30 次独立激活计时。只提取数字和布尔值，不保留原始目标、响应、会话、访问日志或文件路径。`before` 为原公开分享站，`cloud` 为直达，`after` 为旧自动跳转分享入口。测量在同一机器、同一网络分时进行；复访可利用原浏览器缓存，激活从提交开始在干净上下文测量。
+来源：[timings.json](historical.md)。三种环境 × 三条路径 × 每组五次，共 45 组页面采样，每组记录首页、打开首题、点击作答三个时长；另有 30 次独立激活计时。只提取数字和布尔值，不保留原始目标、响应、会话、访问日志或文件路径。`before` 为原公开分享站，`cloud` 为直达，`after` 为旧自动跳转分享入口。测量在同一机器、同一网络分时进行；复访可利用原浏览器缓存，激活从提交开始在干净上下文测量。
 
 **单位：毫秒。均为各列独立中位数。** `readyMs` 为复访首页可用，`openMs` 为打开第一道题，`answerMs` 为点击至解析可见，`activationMs` 为提交到页面可用。`searchMs` 是当时单独的附加观测，不是五次中位数。`idle31minSimulated` 是时钟模拟。
 
@@ -58,7 +51,7 @@ npx playwright install chromium webkit
 
 ## 三、历史切换证据和局限
 
-[cutover.json](evidence/cutover.json) 从两份独立记录取固定字段：`entry` 是原链接入口切换；`cloudSample` 是云端使用临时码的单次接口抽验，不包含旧分享站渲染。两科 `oldSampleHttpCodes` 各为三个抽查结果（旧阅读页、脚本和图片）。入口自身 200、匿名学习页 401、旧资源样本 404 并不矛盾。`checks` 是当时对原授权、版本、私有桶与临时码清理的核查结果，不是实时健康状态。
+[cutover.json](historical.md) 从两份独立记录取固定字段：`entry` 是原链接入口切换；`cloudSample` 是云端使用临时码的单次接口抽验，不包含旧分享站渲染。两科 `oldSampleHttpCodes` 各为三个抽查结果（旧阅读页、脚本和图片）。入口自身 200、匿名学习页 401、旧资源样本 404 并不矛盾。`checks` 是当时对原授权、版本、私有桶与临时码清理的核查结果，不是实时健康状态。
 
 | 历史云端单次样本 | 匿名 | 激活并读取首页 | 再次读取 | 撤销后 |
 |---|---:|---:|---:|---:|

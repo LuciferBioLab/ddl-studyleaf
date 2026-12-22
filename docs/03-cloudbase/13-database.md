@@ -5,18 +5,19 @@
 最后把名额定义成**一个浏览器存储环境**。默认同时保留三份绑定，由管理员按码调整。另两次是管理员审核后移除旧绑定的机会。提高名额不是换绑；降低名额时不能悄悄挤掉已绑定的用户。学生端也不展示后台备用次数。
 
 批量发 50 个码时，另一个误解很常见：「数量 50」「名额 3」「换绑 2」是三个不同的量。50 表示这次生成 50 个独立码，并不等于一张码可用 50 次。还必须核对科目、有效期和导出的列。没有受影响码的脱敏错误码及记录，不能断言某批失败都源于同一个故障。
+
 ## 初始化一套空数据库
 
 只在第 12 章已核对的空环境中运行。每步都会写入，失败时停止。不要在已使用的环境中重放初始化。
 
+先备份配置和数据库。通过 12 → D 每次输入一个脚本名，不带扩展名。下列第一行只列出顺序，第二行进入部署菜单。
+
 ```powershell
-foreach ($step in '01-init','01b-swaps','02-api','03-slots') {
-    python -m deploy.cloudbase.database $step
-    if ($LASTEXITCODE -ne 0) { throw "停在 $step" }
-}
+Get-ChildItem .\db\*.sql | Sort-Object Name | Select-Object -ExpandProperty BaseName
+.\start.ps1 12
 ```
 
-第一步建立 `rev_lab`、私有桶与基础表，第二步引入换绑，第三步创建服务接口，第四步扩展名额约束。先看迁移后的真实分布。在有权限的数据库控制台执行以下只读查询，不要公开个人记录。
+按 `01-init`、`01b-swaps`、`02-api`、`03-slots`、`04-admin`、`05-assist`、`06-gyn2`、`07-catalog`、`08-subjects` 逐项核对。只部署前四项会缺少主管扩展、协管、动态科目和多科授权。检查私有桶及 RLS。用以下只读 SQL 检查发码分布。
 
 ```sql
 SELECT subject, state, count(*) AS cards
@@ -24,6 +25,6 @@ FROM rev_lab.cards
 GROUP BY subject, state;
 ```
 
-空库返回零行。发一张内科码后应出现对应的一组。若首次初始化已经建表但后续失败，核对已完成的迁移和备份，别删除整个命名空间来重试。数据库锁和设备绑定的细节见[架构附录](../architecture.md)。
+空库返回零行。发一张内科码后应出现对应的一组。若首次初始化已经建表但后续失败，核对已完成的迁移和备份，别删除整个命名空间来重试。数据库锁和设备绑定的细节见[云端运维](../cloud.md)。
 
-[查看实现 · backend/database/02-api.sql](../../backend/database/02-api.sql) · [全部章节](../README.md)
+[查看实现 · db/02-api.sql](../../db/02-api.sql) · [全部章节](../README.md)

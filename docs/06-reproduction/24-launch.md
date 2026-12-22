@@ -2,7 +2,7 @@
 
 ## 选择一条交付路径
 
-公开练习只需第 7 或 8 章。受保护的两科课程需要完成下面的操作。先在自己的测试环境里做一遍，第 23 章的临时码不可用在线上。
+公开练习只需第 7 或 8 章。受保护的两科课程需要完成下面的操作。先在自己的测试环境里做一遍，第 23 章生成的测试码不可用在线上。
 
 | 顺序 | 操作 | 可以进入下一步的条件 |
 |---|---|---|
@@ -15,18 +15,18 @@
 
 ## 最后检查入口包
 
-在设置了学习来源的同一个 PowerShell 终端中执行。
+Windows 菜单 06 选 4，在已核对的外部配置下导出入口。输入程序显示的本地 ZIP 路径进行检查。
 
 ```powershell
-python -m deploy.oray.build_entry im
-python -m zipfile -l .private/entries/im-entry.zip
-Remove-Item Env:REVIEW_GATE_CONFIRM
+.\start.ps1 06
+$file = Read-Host '本机入口 ZIP 文件路径'
+python -m zipfile -l $file
 ```
 
-应只列出一个 `index.html`。另做妇产科时将 `im` 换为 `gyn`。真实资料、管理口令和私有存储凭据都不能出现在入口中。若要把两科切换为有版本号的合成资料，照[部署附录](../deployment.md)逐科初始化，保留旧版直到验证结束。
+应只列出一个 `index.html`。逐科确认目标地址和旧进度导出。真实资料、管理口令和存储密钥都不应出现在入口。参考[现有系统与新环境的不同步骤](../cloud.md)。
 
 ## 交付之后
 
 把读者能打开的网址、最近成功的版本、到期日和恢复方式分开记录。群里只发学生入口。收到打不开的反馈时，先定位入口、域名、授权还是资料请求失败，避免重复发码消耗名额。校园网压力实验始终留在本机。
 
-[查看实现 · deploy/oray/build_entry.py](../../deploy/oray/build_entry.py) · [全部章节](../README.md)
+[查看实现 · tools/entries.py](../../tools/entries.py) · [全部章节](../README.md)

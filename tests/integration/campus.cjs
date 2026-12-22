@@ -4,14 +4,14 @@
 const {PGlite}=require('@electric-sql/pglite');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const crypto=require('node:crypto');
-const {makeServer}=require('../../backend/functions/review-lab/index'),{hash,random,lookup}=require('../../backend/functions/review-lab/core');
+const {makeServer}=require('../../functions/review-lab/index'),{hash,random,lookup}=require('../../functions/review-lab/core');
 const root=path.resolve(__dirname,'../..'),subjects=['gyn','im'],people=300,origin='https://campus.invalid';
 async function run(){
  const pg=new PGlite(),key=crypto.randomBytes(32),objects=new Map(),books={};let server;
- const rpc=async(op,arg)=>(await pg.query('select public.review_lab_api($1,$2::jsonb) as r',[op,JSON.stringify(arg)])).rows[0].r;
+ const rpc=async(op,arg)=>(await pg.query(`select public.${require('../../functions/review-lab/index').routine(op)}($1,$2::jsonb) as r`,[op,JSON.stringify(arg)])).rows[0].r;
  try{
   await pg.exec('create role anon;create role authenticated;create role service_role bypassrls;create schema storage;create table storage.buckets(id text,name text,public boolean,created_at timestamptz,updated_at timestamptz)');
-  for(const n of ['01-init','01b-swaps','02-api','03-slots'])await pg.exec(fs.readFileSync(path.join(root,'backend/database',n+'.sql'),'utf8'));
+  for(const n of ['01-init','01b-swaps','02-api','03-slots','04-admin','05-assist','06-gyn2','07-catalog','08-subjects'])await pg.exec(fs.readFileSync(path.join(root,'db',n+'.sql'),'utf8'));
   if(process.argv[2] && process.argv[2]!=='--examples')throw Error('Unexpected argument');
   const inputs=process.argv[2]?JSON.parse(fs.readFileSync(0,'utf8')):null;
   if(inputs)for(const sub of subjects){
@@ -24,7 +24,7 @@ async function run(){
    await pg.query('insert into rev_lab.releases(subject,version,active) values ($1,$2,true)',[sub,v]);
   }
   await pg.exec('set role service_role');
-  server=makeServer({key,origin,db:rpc,load:async k=>objects.get(k)||fs.readFileSync(path.join(root,'examples/fixtures',k))});
+  server=makeServer({key,origin,db:rpc,load:async k=>objects.get(k)||fs.readFileSync(path.join(root,'fixtures',k))});
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   const base='http://127.0.0.1:'+server.address().port+'/review-lab/';
   const call=(route,data,cookie='')=>fetch(base+route,{method:data?'POST':'GET',redirect:'error',headers:{origin,cookie,'content-type':'application/json'},body:data?JSON.stringify(data):undefined});
@@ -37,7 +37,7 @@ async function run(){
    for(const c of batch.codes){assert.equal(c.subject,sub);assert.equal(c.slots,3);unique.add(lookup(c.code));codes[sub].push(c)}
   }
   assert.equal(unique.size,2*people);
-  const activate=(subject,code,device)=>call('api/activate',{subject,code,device});
+  const activate=(subject,code,device)=>call('api/activate',{subject,code,device,nickname:'23临床示例'});
   const page=(sub,cookie)=>call('book/'+sub+'/index.html',null,cookie);
   let reads=0,activations=0;const sessions=[];
   for(let i=0;i<people;i++){

@@ -16,7 +16,8 @@
     "build": "node tools/build/site.cjs",
     "dev": "npm run build && node tools/build/serve.cjs",
     "test:docs": "node tests/browser/docs.cjs",
-    "verify": "npm test && npm run test:campus && npm run build && npm run test:ui && npm run test:study && npm run test:docs"
+    "verify": "npm test && npm run test:campus && npm run build && npm run test:links && npm run test:ui && npm run test:study && npm run test:docs",
+    "test:links": "node tools/verify/links.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
