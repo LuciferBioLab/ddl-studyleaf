@@ -12,6 +12,20 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 
 class DistributionTests(unittest.TestCase):
+    def test_windows_entry_points(self):
+        self.assertEqual([p.name for p in ROOT.glob('*.cmd')], ['启动管理系统.cmd'])
+        shortcuts = ROOT / 'scripts' / 'windows'
+        self.assertEqual(len(list(shortcuts.glob('*.cmd'))), 7)
+        for path in shortcuts.glob('*.cmd'):
+            with self.subTest(script=path.name):
+                script = path.read_text(encoding='utf8')
+                self.assertIn(r'cd /d "%~dp0..\.."', script)
+                if 'powershell.exe' in script:
+                    self.assertIn(r'-File "%~dp0..\..\start.ps1"', script)
+                for line in script.splitlines():
+                    if line.startswith('call :py '):
+                        self.assertTrue((ROOT / line.split()[2].replace('\\', '/')).is_file())
+
     def test_template_is_not_a_deployment(self):
         from settings import read_config
         with TemporaryDirectory() as tmp:

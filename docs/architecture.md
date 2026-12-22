@@ -24,7 +24,7 @@ flowchart LR
 
 ## HTTP 流程
 
-所有路径以 `/review-lab` 为前缀。下面的 `{subject}` 是 `im` 或 `gyn`；`all` 表示一张兼容两科的授权，不是第三套内容。POST 要求同源 `Origin` 和 JSON。学生浏览器不应直接向数据库或私有桶发送服务密钥。
+所有路径以 `/review-lab` 为前缀。下表以初版的 `im` 和 `gyn` 为例。2.1 支持 `gyn2` 和登记的新科目，`all` 仍只覆盖前两科，详见[多科授权](03-cloudbase/13-database.md)。POST 要求同源 `Origin` 和 JSON。学生浏览器不应直接向数据库或私有桶发送服务密钥。
 
 | 请求 | 行为 |
 |---|---|

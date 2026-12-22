@@ -29,11 +29,11 @@ npm ci --ignore-scripts --no-fund --no-audit
 npm start
 ```
 
-这里打开的是两门合成课程。输入终端中的临时码，试一次跨科拒绝，再用对应科目激活。另开管理页撤销该码，刷新学习页验证。服务只监听回环地址，重启时授权数据清空。不要转发演示端口。
+用终端中的短时口令登录本机管理后台，为统计自习室签发一个测试码。试一次跨科拒绝，再用对应科目激活。回管理页撤销该码，刷新学习页验证。服务只监听回环地址，重启时授权数据清空。不要转发演示端口。
 
 ## 2　发布可公开的练习
 
-首次在 Settings → Pages 选择 GitHub Actions。[主分支自动发布](../tools/build/site.cjs)复用[项目检查](../package.json)，只上传构建后的公开站。也可手动重发。见 [Vercel 一键部署](02-deployment/07-vercel.md)、[Pages 配置](02-deployment/08-pages.md)和[花生壳 Drop 更新](02-deployment/09-drop.md)。打开部署记录中的实际网址，检查首页、自习室、刷新、导出及下载。回退时先审阅差异。
+首次在 Settings → Pages 选择 GitHub Actions。[主分支自动发布](../.github/workflows/pages.yml)复用[项目检查](../.github/workflows/checks.yml)，只上传构建后的公开站。也可手动重发。见 [Vercel 一键部署](02-deployment/07-vercel.md)、[Pages 配置](02-deployment/08-pages.md)和[花生壳 Drop 更新](02-deployment/09-drop.md)。打开部署记录中的实际网址，检查首页、自习室、刷新、导出及下载。回退时先审阅差异。
 
 ```sh
 git log --oneline -- apps/study/index.html

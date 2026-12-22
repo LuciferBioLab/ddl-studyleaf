@@ -26,4 +26,4 @@ npm run test:links
 
 工作流变绿但看到旧页，核对部署环境中的提交和地址。若线上验证失败，查看发布摘要并回退引入问题的提交，合并修复后触发重发。构建阶段失败时，线上版本保持原样。
 
-[查看实现 · tools/build/site.cjs](../../tools/build/site.cjs) · [全部章节](../README.md)
+[查看实现 · .github/workflows/pages.yml](../../.github/workflows/pages.yml) · [全部章节](../README.md)

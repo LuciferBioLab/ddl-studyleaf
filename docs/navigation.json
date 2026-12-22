@@ -53,7 +53,7 @@
     "title": "让 GitHub 在合并后自动发布",
     "group": "分享给全班",
     "path": "docs/02-deployment/08-pages.md",
-    "source": "tools/build/site.cjs"
+    "source": ".github/workflows/pages.yml"
   },
   {
     "id": "drop",
