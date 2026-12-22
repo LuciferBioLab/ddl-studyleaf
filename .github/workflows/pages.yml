@@ -12,8 +12,26 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/checks.yml
-  publish:
+  settings:
     needs: build
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: 核对 Pages 状态
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.has_pages')
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" != true ]; then
+            echo "::notice::Pages 未启用，已构建但未发布。"
+            echo "请在 [Pages 设置]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/pages) 选择 GitHub Actions，再手动运行本工作流。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+  publish:
+    needs: [build, settings]
+    if: needs.settings.outputs.enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -46,6 +64,6 @@ jobs:
           check_page "study/" "ddl-studyleaf-stats-v1"
           check_page "guide/" "完整教程"
           check_page "guide/campus-network/" "wrongCode37thDenied"
-          check_page "guide/cloudbase/" "REVIEW_GATE_ENV"
+          check_page "guide/cloudbase/" "LAB_ORIGIN"
           check_page "downloads/DDL-StudyLeaf.html" "ddl-studyleaf-stats-v1"
           check_page "downloads/DDL-StudyLeaf-Guide.html" "离线实战手册"

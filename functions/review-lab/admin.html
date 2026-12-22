@@ -1,0 +1,321 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>授权管理 · DDL StudyLeaf</title><style>/*UI*/
+#login{margin:12vh auto 0;max-width:440px}.stat{margin-bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat>div{background:white;color:var(--dim);border-radius:14px;border:1px solid var(--line);padding:14px 20px;font-size:.88rem}.stat b{display:block;font-size:1.7rem;color:var(--green);font-weight:650}.id{font:600 1rem ui-monospace,Consolas,monospace;letter-spacing:.04em}#search{display:flex;gap:8px;flex:1;max-width:400px}#search input{flex:1;min-width:80px;margin:0}#search button{flex:none}.panel{border:1px solid var(--line);border-radius:14px;background:white;margin:12px 0;padding:16px 20px;overflow-wrap:anywhere}.panel summary{font-weight:400;list-style:none}.panel summary::-webkit-details-marker{display:none}.panel summary .row+.row{margin-top:8px}.panel summary .badge{margin-left:auto}.panel summary .danger{color:var(--red);background:#fff1e9}.panel[open] .more{font-size:0}.panel[open] .more:after{content:'收起 ↑';font-size:.86rem}.line{border-top:1px solid var(--line);padding:11px 0}.line button{font-size:.86rem;min-height:40px;padding:8px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;margin-top:18px}.tools details{margin:0;padding:14px 20px}.section{margin:32px 0 12px}.bar{margin:14px 0 4px}progress{width:100%;height:10px;accent-color:var(--green)}#new{border-color:var(--green)}#new textarea{min-height:150px}#recent .line{font-size:.88rem}#note{overflow-wrap:anywhere}.more{color:var(--green)}@media(max-width:680px){.stat{grid-template-columns:1fr 1fr;gap:8px}.stat>div{padding:11px 14px}.tools{grid-template-columns:1fr}.panel{padding:14px}.row{gap:8px}.line .small{max-width:100%}#search{flex-basis:100%;max-width:100%}}
+#finder{margin-top:20px}#search{display:block;max-width:none}#query{margin-top:14px;line-height:1.6;padding:11px 13px;background:#f8faf9;overflow-wrap:anywhere}#finder .actions{margin-top:10px}#finder .actions button:last-of-type{margin-left:auto}#finder p{margin:10px 0 0}#summary{color:var(--green);font-size:.91rem;background:var(--mint);padding:10px 12px;border-radius:10px;overflow-wrap:anywhere}#bulk{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}#bulkAction{width:auto;min-width:170px;margin:0}#applyBulk.warn,#applyBulk.warn:hover{background:var(--red);color:white}#patchFields{margin:0;padding:0;min-inline-size:0;border:0}#patchFields input{min-width:0}.check{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;color:var(--ink)}.check input,.pick{flex:none;width:19px;height:19px;min-height:0;margin:0;padding:0;cursor:pointer;accent-color:var(--green)}.picked{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;margin:12px 0;align-items:start}.picked .panel{margin:0}.picked .pick{margin-top:18px}.picked .pick:checked+.panel{border-color:#79b7a3}.fullcode{color:var(--green);user-select:all;-webkit-user-select:all;cursor:text;letter-spacing:.02em;display:block;margin-bottom:8px;overflow-wrap:anywhere;font-size:1.05rem}.panel .ident{font-variant-numeric:tabular-nums;color:var(--dim);font-size:.84rem}.panel .unsaved{font-size:.8rem;color:#875521}.section{margin-top:22px}#rows .panel .grid{min-width:0}#finder .row button{font-size:.91rem}#reveal{min-height:40px;padding:8px 12px}
+@media(max-width:560px){#finder{padding:15px}#finder h2{font-size:1.05rem}#finder .actions button,#finder .row button,#bulkAction{font-size:.87rem;padding:9px 11px}#finder .actions button:last-of-type{margin-left:0}#bulkAction{min-width:0;max-width:100%;flex:1}.picked{gap:6px}.picked .panel{padding:12px}.picked .pick{margin-top:12px}.fullcode{font-size:clamp(.76rem,3.8vw,1rem);letter-spacing:0}#query{font-size:16px}.panel summary .badge{margin-left:0}.panel .grid label{min-width:0}.panel .grid input,.panel .grid select{padding:9px 6px;min-width:0}}
+#bindingFilter{gap:12px;flex-wrap:wrap}#requestNames{font-size:.9rem;padding:8px 12px}#bindingFilter .check{font-size:.94rem;min-height:44px}#bindingOrder{width:auto;font-size:.91rem;margin:0;color:var(--green);padding:8px 10px;border-color:#bddad1}#boundCount{font-weight:400;margin-left:8px}.boundTime{display:block;font-size:.85rem;color:var(--green);margin-top:5px;font-variant-numeric:tabular-nums}
+.subjectPicker{min-inline-size:0;border:0;padding:0;margin:14px 0 0;color:var(--ink)}
+.subjectPicker legend{padding:0;font-size:.95rem;font-weight:650}.subjectPicker .scopeBar{min-height:34px;margin:0 0 8px;gap:6px 14px}.scopeBar .small{flex:1;min-width:130px;line-height:1.5}.scopeBar button{min-height:34px;padding:5px 10px;color:var(--green);font-size:.85rem}.scopeBar .total{font-size:.85rem;color:var(--green);font-variant-numeric:tabular-nums}
+.bookOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px}.bookOptions label{display:flex;gap:10px;align-items:center;min-width:0;min-height:48px;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.97rem;cursor:pointer;overflow-wrap:anywhere;line-height:1.4}.bookOptions label:hover{border-color:#79b7a3}.bookOptions label:has(input:checked){border-color:var(--green);background:#e8f6ef;color:#07564b;font-weight:650}.bookOptions label:focus-within{outline:2px solid #5eac9b;outline-offset:1px}.bookOptions input{width:19px;height:19px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--green);cursor:pointer}.bookOptions label>span{min-width:0}
+@media(max-width:560px){.bookOptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bookOptions label{font-size:.92rem;gap:8px;padding:9px}.scopeBar .small{flex-basis:100%}.scopeBar .total{margin-right:auto}#issue .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#issue .grid label{min-width:0}#issue .grid input{min-width:0;padding:9px 6px}#issue .grid label:nth-child(3){grid-column:1/-1}}
+</style></head><body><main class="shell"><header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M8 12q6-2 12 2 6-4 12-2v16q-6-2-12 2-6-4-12-2z M20 14v16" stroke="#fff" stroke-width="2"/></svg>DDL StudyLeaf<span class="tag">授权管理台</span></div><div class="row"><a class="small" href="/review-lab/" target="_blank" rel="noopener">学生入口 ↗</a><button hidden id="bye">安全退出</button></div></header>
+<div id="message" class="notice" role="status"></div>
+<form class="card" hidden id="login" autocomplete="off"><p class="eyebrow">仅限管理员</p><h1>验证管理身份</h1><p>本机演示请从启动终端复制一次性口令。云端部署请在管理电脑上运行「打开管理后台」。</p><label class="cap">一次性口令<input id="ticket" type="password" autocomplete="one-time-code" class="code" maxlength="24" placeholder="粘贴本机生成的口令" required></label><button class="primary wide">验证并登录</button><p class="small">短时有效，仅能使用一次。登录状态最长保留 2 小时。</p></form>
+<section id="desk" hidden><div class="row split"><div><p class="eyebrow">管理员　/　科目授权</p><h1>学习授权</h1></div><div class="row"><a id="teamLink" class="btn soft" href="/review-lab/admin/team">协管员管理</a><button id="reload">刷新数据</button></div></div>
+<div class="stat"><div>可用授权<b id="active"></b></div><div>累计发码<b id="total"></b></div><div>已绑定浏览器<b id="devices"></b></div><div>资料请求<b id="hits"></b></div></div>
+<details class="card"><summary>接入新科目</summary><p>在管理电脑双击「接入新科目.cmd」，粘贴花生壳 Drop 链接并填写科目名。接入成功后，点击下方「重新载入科目」即可发码。请先保存本次新生成的激活码。</p><a class="btn soft" href="/review-lab/admin">重新载入科目</a></details>
+<details class="card" id="create"><summary>＋　批量生成激活码</summary><form id="issue"><fieldset class="subjectPicker" id="subject"></fieldset><div class="grid"><label>数量（最多 50）<input id="count" type="number" min="1" max="50" step="1" value="1" required></label><label>浏览器名额（1–99）<input id="slots" type="number" min="1" max="99" step="1" value="3" required></label><label>有效至（留空为永久）<input id="until" type="date"></label><label>备注（勿填敏感信息）<input id="note" maxlength="64" placeholder="例如：测试组"></label></div><div class="actions"><button class="primary">生成新码</button><button type="button" id="template">下载 CSV 模板</button><button type="button" id="import">用 CSV 批量发码</button></div><p class="small">每码默认 3 个浏览器名额、2 次人工换绑。名额可在下方单独或批量修改，不消耗换绑次数。截止时间为所选日期北京时间 23:59:59。CSV 多科请用「＋」连接，例如「内科学＋妇科2」。旧码请用下方「导入旧码 CSV」，不要在这里重新签发。</p></form></details>
+<section class="card" hidden id="new"><h2>新激活码 · 仅管理员可见</h2><p>每人只发自己的一行。请妥善保存 CSV。关闭后，可在授权记录中点击「显示本页激活码」。</p><textarea id="codes" readonly spellcheck="false" aria-label="本次激活码"></textarea><div class="actions"><button id="saveCodes" class="primary">保存本次 CSV</button><button id="erase">已保存，清空明文</button></div></section>
+<div class="tools"><details class="card"><summary>云资源用量　<span class="small" id="points"></span></summary><progress id="bar" max="3000" value="0"></progress><p class="small" id="sample"></p><p class="small">非实时账单。请在本机管理工具点击「同步云用量」，再刷新此页。统计可能延迟。</p></details><details class="card"><summary>导出与恢复</summary><div class="actions"><button id="export">导出台账 CSV</button><button id="backup">加密备份</button><button id="restore">从备份恢复</button></div><p class="small">台账不含激活码。恢复只补齐缺失授权，不覆盖现有记录，不恢复登录状态。</p></details></div>
+<section id="finder" class="card">
+ <div class="row split"><h2>查找与批量管理</h2><button id="reveal" class="soft" type="button" aria-pressed="false">显示本页激活码</button></div>
+ <form id="search" autocomplete="off">
+  <textarea id="query" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="激活码、编号或备注" placeholder="粘贴一个或多个激活码，每行一个。也可以输入编号或备注。"></textarea>
+  <div class="actions"><button type="submit" class="primary">查找</button><button type="button" id="clearSearch">清空</button><button type="button" id="loadOld">导入旧码 CSV</button><input id="savedCsv" type="file" accept=".csv" hidden></div>
+  <p class="small">最多 100 个，自动去重。查找和导入只预览，不发新码、不改授权。</p>
+ </form>
+ <p id="summary" role="status" hidden></p>
+ <form id="bulk" hidden autocomplete="off">
+  <div class="row split"><label class="check"><input type="checkbox" id="pickAll">全选匹配项</label><span class="small" id="selection"></span></div>
+  <div class="row bar"><select id="bulkAction" aria-label="批量操作"><option value="edit">批量修改</option><option value="request_name">要求重填姓名</option><option value="freeze">冻结</option><option value="unfreeze">解冻</option><option value="remember">加密补存旧码</option><option value="revoke">永久撤销</option></select><button type="submit" id="applyBulk" class="primary">确认修改</button></div>
+  <fieldset id="patchFields"><fieldset class="subjectPicker" id="batchSubject"></fieldset><div class="grid">
+   <label>浏览器名额<input id="batchSlots" type="number" min="1" max="99" placeholder="不变 · 1–99"></label>
+   <label>剩余换绑次数<input id="batchSwaps" type="number" min="0" max="99" placeholder="不变 · 0–99"></label>
+   <label>有效至（北京时间）<input id="batchUntil" type="date"></label>
+   <label>统一备注<input id="batchNote" maxlength="64" placeholder="留空不变"></label>
+  </div><div class="row bar"><label class="check"><input id="permanent" type="checkbox">改为永久有效</label><label class="check"><input id="clearNote" type="checkbox">清空备注</label></div></fieldset>
+  <p class="small" id="bulkHint"></p>
+ </form>
+</section>
+<div class="row split section"><h2><span id="recordsTitle">授权记录</span><small id="boundCount" aria-live="polite" hidden></small></h2>
+ <div class="row" id="bindingFilter">
+  <label class="check"><input type="checkbox" id="boundOnly" autocomplete="off">只看已绑定</label>
+  <select id="bindingOrder" aria-label="按最近绑定时间排序" autocomplete="off" hidden><option value="newest">最新在前</option><option value="oldest">最早在前</option></select>
+  <button type="button" class="soft" id="requestNames" hidden>要求重填姓名</button>
+ </div>
+</div>
+<div id="rows"></div><div id="pages" class="row split"><button id="prev">上一页</button><small id="paging"></small><button id="next">下一页</button></div><details class="card"><summary>近期激活与管理操作</summary><div id="recent"></div></details></section>
+<input type="file" hidden accept=".csv" id="inCsv"><input type="file" hidden accept=".rlb" id="inBackup"><footer>按科目签发。名额按浏览器计算，不代表物理硬件。</footer></main>
+<script nonce="%%NONCE%%">
+'use strict';
+/*CSV*/
+const $=id=>document.getElementById(id),subjectNames={im:'内科学',gyn:'妇产科学',gyn2:'妇科2'/*EXTRA_SUBJECTS*/,all:'内科学＋妇产科学（原双科）'},states={active:'可用',frozen:'冻结',revoked:'已撤销'},events={extend:'延长有效期',request_name:'要求重填姓名',named:'已重填姓名',remember:'加密补存旧码',issue:'批量发码',bind:'首次绑定',again:'再次激活',edit:'修改授权',revoke:'撤销',freeze:'冻结',unfreeze:'解冻',review:'调整备用次数',unbind:'解绑',reset:'重置',restore:'恢复'};
+let skip=0,query='',batch=[],busy=false,validUntil=0,lockTimer;
+const date=v=>v?new Date(Date.parse(v)+8*3600000).toISOString().slice(0,10):'';
+const fmt=v=>v?new Date(v).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'—';
+function deadline(v){if(!v)return null;if(!/^\d{4}-\d\d-\d\d$/.test(v))throw Error('日期请填写为 2027-01-01 这样的格式。');const d=new Date(v+'T23:59:59.999+08:00').toISOString();if(date(d)!==v)throw Error('日期无效。');return d}
+function node(type,text='',cl=''){const e=document.createElement(type);e.className=cl;e.textContent=text;return e}
+function msg(s='',error=false){$('message').className='notice'+(error?' danger':'');$('message').textContent=s}
+function wipe(){batch=[];$('codes').value='';$('new').hidden=true}
+function lock(){clearTimeout(lockTimer);issueBooks.clear();viewEpoch++;wipe();resetSearch();pageRows=[];draw();$('message').textContent='';$('rows').replaceChildren();$('recent').replaceChildren();$('desk').hidden=$('bye').hidden=true;$('login').hidden=false;$('ticket').value='';validUntil=0}
+async function api(op,v={}){const epoch=viewEpoch;let d;try{const r=await fetch('/review-lab/api/admin/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v),cache:'no-store'});d=await r.json()}catch{throw Error('网络异常，请先刷新记录，核对后再操作。')}if(viewEpoch!==epoch)throw Error('管理会话已关闭。');if(d.error){if(d.error==='admin')lock();throw Error(d.message)}return d}
+async function run(fn){if(busy)return;busy=true;$('boundOnly').disabled=$('bindingOrder').disabled=$('query').readOnly=true;msg();try{await fn()}catch(e){msg(e.message,true)}finally{busy=false;$('boundOnly').disabled=$('bindingOrder').disabled=$('query').readOnly=false}}
+function bind(id,fn){const el=$(id);el[el.tagName==='FORM'?'onsubmit':'onclick']=e=>{e.preventDefault();run(fn)}}
+function btn(s,fn,cl=''){const el=node('button',s,cl);el.type='button';el.onclick=()=>run(fn);return el}
+// 'all' is an old two-book code, not a checkbox and never a grant on future books.
+const bookIds=['im','gyn','gyn2',...Object.keys(subjectNames).filter(k=>/^d[a-f0-9]{12}$/.test(k)).sort()];
+const members=value=>value==='all'?['im','gyn']:value?value.split('+'):[];
+const grantLabel=value=>members(value).map(k=>subjectNames[k]||'未载入科目').join('＋');
+function grantValue(ids){
+ if(!ids.length||ids.length>100||new Set(ids).size!==ids.length||ids.some(k=>!bookIds.includes(k)))throw Error('请勾选 1 至 100 个不同科目。');
+ const key=bookIds.filter(k=>ids.includes(k)).join('+');return key==='im+gyn'?'all':key;
+}
+function csvGrant(value){
+ if(value==='全部科目'||value==='all'||value===subjectNames.all)return 'all';
+ const ids=value.split(/[＋+、]/).map(v=>bookIds.find(k=>subjectNames[k]===v.trim())||bookIds.find(k=>k===v.trim()));
+ return grantValue(ids);
+}
+function subjectPicker(root,initial='',mode='edit'){
+ const chosen=members(initial),batchMode=mode==='bulk',stale=chosen.some(k=>!bookIds.includes(k));
+ const bar=node('div','','row scopeBar'),options=node('div','','bookOptions'),total=node('span','','total');
+ const hint=stale?'有新科目，请重新载入后再修改。':batchMode?'不勾选则保持原授权。勾选后会替换原有科目。':mode==='issue'?'每张码开通所选科目，共用浏览器名额。':'勾选这张码可以使用的科目。';
+ const boxes=bookIds.map(k=>{
+  const label=node('label'),box=node('input');box.type='checkbox';box.value=k;box.defaultChecked=chosen.includes(k);box.autocomplete='off';
+  label.append(box,node('span',subjectNames[k]));options.append(label);return box;
+ });
+ const selected=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+ function update(){const count=selected().length;if(count&&$('message').textContent==='请至少勾选一个授权科目。')msg();total.textContent=!count&&batchMode?'保持不变':`已选 ${count} / ${boxes.length} 科`;toggle.textContent=count===boxes.length?'清空':'全选'}
+ function setAll(on){for(const box of boxes)box.checked=on;update()}
+ const toggle=node('button');toggle.type='button';toggle.onclick=()=>setAll(selected().length!==boxes.length);
+ total.setAttribute('aria-live','polite');bar.append(node('span',hint,'small'),total,toggle);
+ root.append(node('legend','授权科目（可多选）'),bar,options);root.disabled=stale;root.onchange=update;update();
+ return {clear:()=>setAll(false),value(){
+  if(stale)throw Error(hint);
+  const ids=selected();if(!ids.length){if(batchMode)return '';boxes[0].focus();throw Error('请至少勾选一个授权科目。')}
+  return grantValue(ids);
+ }};
+}
+const issueBooks=subjectPicker($('subject'),'','issue'),batchBooks=subjectPicker($('batchSubject'),'','bulk');
+function field(title,type,value,min,max){const e=node('input');e.type=type;if(type==='number'){e.min=min;e.max=max;e.required=true}if(type==='text')e.maxLength=64;e.value=value;const l=node('label',title);l.append(e);return [l,e]}
+function panel(r,code){
+ const wrap=node('details','','panel'),top=node('summary'),info=node('div','','row'),sub=node('div','','row split small');const frozen=r.state==='frozen',state=r.state==='active'&&r.expired?'已到期':states[r.state];
+ if(code){const text=node('b',code,'id fullcode');text.onclick=e=>e.preventDefault();top.append(text)}
+ if((revealed&&!code)||(preview&&!r.saved))info.append(node('span','旧码未补存','unsaved'));
+ info.append(code?node('span','编号 '+r.id,'ident'):node('b',r.id,'id'),node('span',r.note||'无备注'),node('span',state,state==='可用'?'badge':'badge danger'));
+ if(r.rename_pending)info.append(node('span','待填姓名','unsaved'));
+ sub.append(node('span',`${grantLabel(r.subject)}　·　${date(r.until_at)||'永久'}　·　绑定 ${r.devices.length}/${r.slots}　·　备用 ${r.swaps_left} 次`),node('span','管理 ↓','more'));top.append(info,sub);
+ const latest=r.devices[r.devices.length-1]?.bound;
+ if(latest){const time=node('time','最近绑定 '+fmt(latest),'boundTime');time.dateTime=latest;top.append(time)}
+ wrap.append(top);wrap.append(node('p',`发码 ${fmt(r.created)}　·　资料请求 ${r.visits}　·　上次访问 ${fmt(r.last_seen)}`,'small'));
+ const change=async(op,data,confirmText)=>{if(!confirm(`授权 ${r.id}：${confirmText||'保存修改并覆盖当前设置？'}`))return;await api(op,{id:r.id,...data});await refresh(r.id);msg('已更新 '+r.id)};
+ if(r.state!=='revoked'){
+  const choices=node('fieldset','','subjectPicker'),sb=subjectPicker(choices,r.subject);wrap.append(choices);
+  const g=node('div','','grid'),fields=[field('浏览器名额（1–99）','number',r.slots,1,99),field('有效至','date',date(r.until_at)),field('备注','text',r.note)];fields.forEach(([l])=>g.append(l));const [sl,until,note]=fields.map(x=>x[1]);wrap.append(g);
+  function saveChanges(){
+   if(!sl.reportValidity()||!until.reportValidity())return;
+   if(sl.valueAsNumber<r.devices.length)throw Error(`已绑定 ${r.devices.length} 个浏览器，请先选择要解绑的浏览器。名额未修改。`);
+   // A slot-only edit must not extend a timestamped license to the end of that day.
+   const expires=until.value===date(r.until_at)&&r.until_at?new Date(r.until_at).toISOString():deadline(until.value);
+   const subject=sb.value();
+   return change('edit',{subject,slots:sl.valueAsNumber,until:expires,note:note.value},subject===r.subject?'':`确认将 ${r.id} 的授权科目改为「${grantLabel(subject)}」？`);
+  }
+  const a=node('div','','actions');a.append(btn('保存修改',saveChanges,'soft'),btn(frozen?'解冻':'冻结',()=>change(frozen?'unfreeze':'freeze',{},frozen?'确认解冻？下次激活必须填写名字，将覆盖当前备注。':'冻结后所有登录立即失效，保留已绑定名额。')),btn('撤销',()=>change('revoke',{},'确认永久撤销 '+(code||r.id)+'？此操作不可撤回。'),'danger'));
+  if(canRequestName(r))a.append(btn('要求重填姓名',()=>requestNames([r],'当前授权 '+r.id),'soft'));
+  wrap.append(a);
+ }
+ wrap.append(node('h3',`已绑定浏览器　${r.devices.length} / ${r.slots}`,'cap'));
+ for(const d of r.devices){const line=node('div','','row split line');line.append(node('span',d.label+'　'+d.id.slice(0,6)),node('span',`绑定 ${fmt(d.bound)}　最近 ${fmt(d.seen)}`,'small'));if(r.state!=='revoked')line.append(btn('解绑',()=>change('unbind',{device:d.id},`已审核 ${d.label}（${d.id.slice(0,6)}）？解绑将立即失效，扣 1 次备用机会。`),'danger'));wrap.append(line)}
+ if(r.state!=='revoked'){const [l,i]=field('剩余备用次数（仅管理员可见）','number',r.swaps_left,0,99);const area=node('div','','grid');area.append(l,btn('调整备用次数',()=>{if(!i.reportValidity())return;return change('review',{allowance:Number(i.value)},`将 ${r.id} 的备用次数调整为 ${i.value}？`)}));if(r.devices.length)area.append(btn('全部解绑',()=>change('reset',{},`已审核？解绑全部 ${r.devices.length} 个浏览器，扣 ${r.devices.length} 次机会。`),'danger'));wrap.append(area)}return wrap;
+}
+let bindingOrder='all';
+function showBindingControls(){
+ $('bindingFilter').hidden=!!preview;
+ $('requestNames').hidden=!!preview||bindingOrder==='all'||!pageRows.length;
+ $('boundOnly').checked=bindingOrder!=='all';$('bindingOrder').hidden=bindingOrder==='all';
+ $('bindingOrder').value=bindingOrder==='all'?'newest':bindingOrder;
+ $('boundCount').hidden=!!preview||bindingOrder==='all';
+ $('boundCount').textContent=$('boundCount').hidden?'':`共 ${pageRows[0]?.matches||0} 条`;
+}
+async function filterBindings(){
+ const previous=bindingOrder,offset=skip;
+ bindingOrder=$('boundOnly').checked?$('bindingOrder').value:'all';skip=0;
+ try{await refresh()}catch(e){if(!$('desk').hidden){bindingOrder=previous;skip=offset;showBindingControls()}throw e}
+}
+$('boundOnly').onchange=$('bindingOrder').onchange=()=>run(filterBindings);
+async function refresh(openId){const start=Date.now(),d=await api('list',{skip,query,bindingOrder});
+ if(skip&&!d.rows.length&&!preview){skip=0;return refresh(openId)}
+ validUntil=start+(d.staffTtl??7200000);clearTimeout(lockTimer);if(validUntil<=Date.now())return lock();lockTimer=setTimeout(lock,validUntil-Date.now());revealed=null;$('login').hidden=true;$('desk').hidden=$('bye').hidden=false;for(const key of ['active','total','devices','hits'])$(key).textContent=d[key];
+ const u=d.usage?.data;if(u){$('points').textContent=`${u.used} / ${u.cap} 点`;$('bar').max=u.cap;$('bar').value=u.used;$('sample').textContent=`周期 ${u.start} 至 ${u.end}。同步于 ${fmt(d.usage.sampled)}。环境到期 ${u.expires}。`}
+ const matches=d.rows[0]?.matches||0;pageRows=d.rows;if(preview)await rematch(openId);else draw(openId);$('prev').disabled=skip===0;$('next').disabled=skip+30>=matches;$('paging').textContent=`第 ${1+skip/30} 页 · 共 ${matches} 条`;
+ $('recent').replaceChildren(...d.recent.map(x=>node('div',[fmt(x.at),events[x.event]||x.event,x.card,x.label].filter(Boolean).join('　'),'line')))}
+function save(name,text,type='text/csv;charset=utf-8'){const a=node('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+async function issue(rows){if(batch.length)throw Error('请先保存并清空上次生成的激活码。');if(rows.length<1||rows.length>50)throw Error('每次请导入 1 至 50 行。');const groups=grantSummary(rows);if(!confirm(`确认签发 ${rows.length} 个激活码？\n${groups}`))return;
+ const d=await api('issue',{rows});issueBooks.clear();$('slots').value=$('slots').defaultValue;batch=[['编号','激活码','备注','科目','有效至','名额'],...d.codes.map(c=>[c.id,c.code,c.note,grantLabel(c.subject),date(c.until),c.slots])];$('new').hidden=false;$('create').open=false;$('codes').value=batch.map(row=>row.join('\t')).join('\n');$('new').scrollIntoView({block:'center'});resetSearch();await refresh()}
+const template=['备注','科目','有效至','名额'];
+bind('login',async()=>{const ticket=$('ticket').value.trim().toUpperCase();$('ticket').value='';await api('login',{ticket});await refresh()});bind('bye',async()=>{if(batch.length&&!confirm('退出会清空本次显示的新码，仍然退出？'))return;try{await api('bye')}finally{lock()}});bind('reload',()=>refresh());bind('issue',()=>{const subject=issueBooks.value();return issue(Array.from({length:Number($('count').value)},()=>({subject,slots:Number($('slots').value),note:$('note').value,until:deadline($('until').value)})))});bind('saveCodes',()=>save('新激活码-'+Date.now()+'.csv',csv.encode(batch)));bind('erase',()=>{if(confirm('清空本次显示？之后仍可在授权记录查看。'))wipe()});bind('template',()=>save('发码模板.csv',csv.encode([template,['示例','内科学','','3']])));bind('import',()=>$('inCsv').click());bind('restore',()=>$('inBackup').click());
+function upload(id,limit,fn){$(id).onchange=()=>{const f=$(id).files[0];$(id).value='';if(f)run(async()=>{if(f.size>limit)throw Error('文件过大。');await fn(await f.text())})}}
+upload('inCsv',32000,async text=>{const data=csv.parse(text);if(JSON.stringify(data.shift())!==JSON.stringify(template))throw Error('请使用发码模板并另存为 UTF-8 CSV。');await issue(data.map((row,i)=>{const [note,s,until,n]=row;let subject;try{subject=csvGrant(s)}catch{throw Error('请检查第 '+(i+2)+' 行的科目，多科之间用「＋」连接。')}if(row.length!==4||!subject||!/^(?:[1-9]\d?)?$/.test(n))throw Error('请检查第 '+(i+2)+' 行。');return {note,subject,until:deadline(until),slots:Number(n||3)}}))});
+upload('inBackup',2499900,async file=>{if(!confirm('确认从本环境备份补齐缺失记录？不会覆盖已有数据。'))return;const d=await api('restore',{file});await refresh();msg('已补齐 '+d.restored+' 条授权。')});
+bind('backup',async()=>save('授权备份-'+Date.now()+'.rlb',(await api('backup')).file,'application/octet-stream'));bind('export',async()=>{const {rows}=await api('export');save('授权台账-'+Date.now()+'.csv',csv.encode([['编号','备注','科目','有效至','名额','已绑定','备用','状态','请求数','签发时间'],...rows.map(c=>[c.id,c.note,grantLabel(c.subject),date(c.until_at),c.slots,c.bound,c.swaps_left,states[c.state],c.visits,fmt(c.created)])]))});
+// Plaintext is held only for this administrator's current view; never put a code in a URL or storage.
+let pageRows=[], preview=null, revealed=null, viewEpoch=0;
+const actions={request_name:'要求重填姓名',edit:'修改',freeze:'冻结',unfreeze:'解冻',revoke:'永久撤销',remember:'加密补存'};
+const help={request_name:'下次打开时只需填写姓名，不解绑、不扣换绑次数。提交后将覆盖旧备注。',edit:'只修改填写的字段。留空保持不变，不会解绑浏览器。',freeze:'冻结后原登录失效，保留浏览器绑定。',unfreeze:'仅解冻已冻结的码，不续期。每个码下次激活时必须填写名字，将覆盖原备注。',revoke:'撤销不可恢复。若只想暂停使用，请选冻结。',remember:'只补存已匹配且未保存的旧码，今后管理员可查看。不改授权或绑定。'};
+function resetBatch(){
+ $('bulk').reset();batchBooks.clear();$('bulk').hidden=true;$('batchUntil').disabled=$('batchNote').disabled=false;
+ $('pickAll').indeterminate=false;$('patchFields').disabled=$('patchFields').hidden=false;
+}
+function resetSearch(clearFilter=true){
+ if(clearFilter)bindingOrder='all';
+ skip=0;query='';preview=revealed=null;$('query').value=$('savedCsv').value='';
+ $('summary').hidden=true;$('summary').textContent='';$('selection').textContent='';resetBatch();
+}
+function normalize(v){
+ const s=v.toUpperCase().replace(/[\s\-‐‑–—－]/g,'');
+ return /^[A-HJ-NP-Z2-9]{24}$/.test(s)?s.match(/.{6}/g).join('-'):null;
+}
+function parseCodes(text){
+ const codes=[],lines=[],invalid=[],known=new Set();let repeats=0;
+ text.split(/\r\n?|\n/).forEach((line,i)=>{
+  for(const raw of line.split(/[\\,，;；、\t]/)){
+   const value=raw.trim();if(!value)continue;
+   const cells=normalize(value)?[value]:value.split(/\s+/);
+   for(const cell of cells){const code=normalize(cell);
+    if(!code){invalid.push(i+1);continue}
+    if(known.has(code)){repeats++;continue}
+    known.add(code);codes.push(code);lines.push(i+1);
+   }
+  }
+ });
+ if(codes.length>100)throw Error('超过 100 个不同的激活码，请分批查找。');
+ return {codes,lines,invalid,repeats};
+}
+function reportMissing(label,nums){
+ const sample=[...new Set(nums)].slice(0,8).join('、');
+ return `${label} ${nums.length}`+(sample?`（第 ${sample}${new Set(nums).size>8?'…':''} 行）`:'');
+}
+function draw(openId){
+ showBindingControls();
+ const rows=preview?preview.rows:pageRows;
+ $('reveal').hidden=!!preview;$('reveal').disabled=!rows.length;
+ $('reveal').textContent=revealed?'隐藏激活码':'显示本页激活码';$('reveal').setAttribute('aria-pressed',String(!!revealed));
+ $('pages').hidden=!!preview;$('recordsTitle').textContent=preview?'匹配记录':'授权记录';
+ $('summary').hidden=!preview;$('bulk').hidden=!preview||!rows.length;
+ if(preview){
+  const {lines,invalid,repeats}=preview,matched=new Set(rows.map(r=>r.pos)),missing=lines.filter((_,i)=>!matched.has(i));
+  $('summary').textContent=[`匹配 ${rows.length}`,`重复 ${repeats}`,reportMissing('格式错误',invalid),reportMissing('未找到',missing),`待补存 ${rows.filter(r=>!r.saved).length}`].join('　·　');
+ }
+ $('rows').replaceChildren(...rows.map(r=>{
+   const code=preview?preview.codes[r.pos]:revealed?.get(r.id),detail=panel(r,code);detail.open=r.id===openId;
+   if(!preview)return detail;
+   const wrap=node('div','','picked'),pick=node('input','','pick');pick.type='checkbox';pick.checked=preview.selected.has(r.id);
+   pick.setAttribute('aria-label','选择 '+r.id);pick.onchange=()=>{if(pick.checked)preview.selected.add(r.id);else preview.selected.delete(r.id);updateSelection()};
+   wrap.append(pick,detail);return wrap;
+ }));
+ if(!rows.length)$('rows').append(node('p','没有符合条件的记录。'));
+ if(preview)updateSelection();
+}
+function canRequestName(r){return r.state==='active'&&!r.expired&&!r.rename_pending&&r.devices.length>0}
+async function requestNames(rows,scope){
+ const ids=rows.filter(canRequestName).map(r=>r.id);
+ if(!ids.length)throw Error('没有需要重填的有效已绑定授权。');
+ if(!confirm(`${scope}\n确认要求 ${ids.length} 个已绑定授权重填姓名？\n${help.request_name}\n冻结、撤销、已过期、未绑定及待填姓名的授权会跳过。`))return;
+ const {changed}=await api('request_name',{ids});
+ try{await refresh()}catch{throw Error(`已设置 ${changed} 个，请刷新核对。`)}
+ msg(`已设置 ${changed} 个授权，下次打开时重填姓名。未解绑任何浏览器。`);
+}
+bind('requestNames',async()=>{
+ if(preview||bindingOrder==='all'||query!==$('query').value.trim())throw Error('请先查找并核对筛选结果。');
+ const total=Number(pageRows[0]?.matches||0),rows=[];
+ if(total>500)throw Error('单次最多 500 条，请按备注筛选或粘贴激活码分批处理。');
+ for(let offset=0;offset<total;offset+=30){
+  const d=await api('list',{skip:offset,query,bindingOrder});
+  if(Number(d.rows[0]?.matches)!==total)throw Error('记录已变化，请刷新核对。');
+  rows.push(...d.rows);
+ }
+ if(new Set(rows.map(r=>r.id)).size!==total)throw Error('记录已变化，请刷新核对。');
+ await requestNames(rows,query?'当前搜索结果（含所有分页）':'全部科目的已绑定授权（含所有分页）');
+});
+function eligible(action){
+ return preview.rows.filter(r=>preview.selected.has(r.id)&&(action==='request_name'?canRequestName(r):action==='remember'?!r.saved:action==='freeze'?r.state==='active':action==='unfreeze'?r.state==='frozen':r.state!=='revoked'));
+}
+function updateSelection(){
+ if(!preview)return;
+ const action=$('bulkAction').value,total=preview.rows.length,n=preview.selected.size,valid=eligible(action).length;
+ $('pickAll').checked=total>0&&n===total;$('pickAll').indeterminate=n>0&&n<total;
+ $('selection').textContent=`已选 ${n} / ${total}`+(valid<n?`，状态不适用跳过 ${n-valid} 个`:'');
+ $('patchFields').hidden=$('patchFields').disabled=action!=='edit';$('bulkHint').textContent=help[action];
+ $('applyBulk').classList.toggle('warn',action==='revoke');$('applyBulk').textContent=`${actions[action]} ${valid} 个`;$('applyBulk').disabled=!valid;
+}
+async function rematch(openId){
+ const p=preview,{rows}=await api('lookup',{codes:p.codes});
+ if(p!==preview)return;
+ if(p.ids&&rows.some(r=>p.ids.get(p.codes[r.pos])!==r.id)){resetSearch();draw();throw Error('CSV 中的编号与激活码不一致，请核对原始文件。没有修改。')}
+ p.rows=rows;p.selected=new Set(rows.filter(r=>p.selected?p.selected.has(r.id):r.state!=='revoked').map(r=>r.id));
+ draw(openId);
+}
+async function searchCodes(ids=null){
+ const text=$('query').value.trim();resetSearch(false);$('query').value=text;draw();
+ const parsed=parseCodes(text);
+ if(!parsed.codes.length){
+  if(ids||text.length>64||/[\n\r\\]/.test(text)||/^[A-Za-z0-9-]{22,28}$/.test(text))throw Error('未识别到完整激活码。请核对每行的 24 位字母和数字。');
+  query=text;return refresh();
+ }
+ preview={...parsed,ids,rows:[],selected:null,text};
+ try{await rematch()}catch(e){preview=null;throw e}
+}
+function editPatch(){
+ const patch={},labels=[];
+ const add=(key,value,title)=>{patch[key]=value;labels.push(title)};
+ if($('batchSlots').value)add('slots',$('batchSlots').valueAsNumber,'浏览器名额：'+$('batchSlots').value);
+ if($('batchSwaps').value)add('swaps_left',$('batchSwaps').valueAsNumber,'剩余换绑：'+$('batchSwaps').value);
+ const books=batchBooks.value();if(books)add('subject',books,'授权科目替换为：'+grantLabel(books));
+ if($('permanent').checked)add('until',null,'期限：永久');else if($('batchUntil').value)add('until',deadline($('batchUntil').value),'有效至：'+$('batchUntil').value);
+ if($('clearNote').checked)add('note','','清空备注');else if($('batchNote').value.trim())add('note',$('batchNote').value.trim(),'备注：'+$('batchNote').value.trim());
+ if(!labels.length)throw Error('请至少填写一个需要修改的字段。');return {patch,labels};
+}
+function grantSummary(rows){
+ const groups=new Map();for(const r of rows)groups.set(r.subject,(groups.get(r.subject)||0)+1);
+ return [...groups].map(([s,n])=>grantLabel(s)+' × '+n).join('，');
+}
+async function applySelected(){
+ if(!preview||preview.text!==$('query').value.trim())throw Error('输入已变更，请重新查找。');
+ const action=$('bulkAction').value,rows=eligible(action);if(!rows.length)throw Error('没有符合操作条件的激活码。');
+ if(action==='request_name')return requestNames(rows,'本次勾选的授权');
+ const targets=rows.map(r=>({id:r.id,code:preview.codes[r.pos],state:r.state}));
+ const {patch,labels}=action==='edit'?editPatch():{labels:[help[action]]};
+ const subjects=grantSummary(rows);
+ const title=`确认${actions[action]} ${rows.length} 个激活码？（${subjects}）\n${labels.join('\n')}\n只处理以上匹配且勾选的适用记录。`;
+ if(action==='revoke'){
+  if(prompt(title+'\n请输入“撤销”以确认永久撤销：')!=='撤销')return;
+ }else if(!confirm(title))return;
+ const {changed}=await api('bulk',{action,targets,patch});
+ resetBatch();$('rows').replaceChildren();preview.rows=[];
+ try{await refresh()}catch{throw Error(`操作已提交，已处理 ${changed} 个。显示结果失败，请刷新核对，不要重复操作。`)}
+ msg(`已处理 ${changed} 个激活码 · ${actions[action]}成功。`);
+}
+$('pickAll').onchange=()=>{if(!preview)return;preview.selected=new Set($('pickAll').checked?preview.rows.map(r=>r.id):[]);for(const pick of $('rows').querySelectorAll('.pick'))pick.checked=$('pickAll').checked;updateSelection()};
+$('permanent').onchange=()=>{$('batchUntil').disabled=$('permanent').checked};$('clearNote').onchange=()=>{$('batchNote').disabled=$('clearNote').checked};
+$('bulkAction').onchange=updateSelection;
+$('query').oninput=()=>{if(preview||revealed){const raw=$('query').value;resetSearch(false);$('query').value=raw;draw()}msg()};
+$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(()=>searchCodes())}};
+bind('bulk',applySelected);bind('search',()=>searchCodes());bind('clearSearch',async()=>{resetSearch();draw();await refresh()});
+bind('reveal',async()=>{
+ if(preview||!pageRows.length)return;
+ if(revealed)revealed=null;else{const {codes}=await api('reveal',{ids:pageRows.map(r=>r.id)});revealed=new Map(codes.map(c=>[c.id,c.code]))}
+ draw();
+});
+bind('loadOld',()=>$('savedCsv').click());
+upload('savedCsv',256000,async text=>{
+ const rows=csv.parse(text),header=rows.shift()?.map(x=>x.trim())||[],col=header.indexOf('激活码'),idCol=header.indexOf('编号');
+ if(col<0||!rows.length)throw Error('请使用包含“激活码”列的原始 UTF-8 发码 CSV。普通台账不含激活码。');
+ const ids=idCol<0?null:new Map(),values=rows.map((row,i)=>{
+   const c=normalize(row[col]||''),id=(row[idCol]||'').trim().toUpperCase();
+   if(!c||(ids&&(!/^[A-F0-9]{12}$/.test(id)||(ids.has(c)&&ids.get(c)!==id))))throw Error(`CSV 第 ${i+2} 行编号或激活码有误，请核对。`);
+   if(ids)ids.set(c,id);return c;
+ });
+ resetSearch();$('query').value=values.join('\n');await searchCodes(ids);
+ if(preview?.rows.some(r=>!r.saved)){$('bulkAction').value='remember';updateSelection()}
+});
+bind('prev',async()=>{skip=Math.max(0,skip-30);await refresh()});bind('next',async()=>{skip+=30;await refresh()});
+addEventListener('pagehide',lock);addEventListener('pageshow',e=>{if(e.persisted)run(refresh)});function checkExpiry(){if(validUntil&&Date.now()>=validUntil)lock()}addEventListener('focus',checkExpiry);document.addEventListener('visibilitychange',checkExpiry);run(refresh);
+</script></body></html>

@@ -2,24 +2,25 @@
 
 更新时最怕遇到一半新文件、一半旧文件。先暂存变化对象和清单，完成匿名与跨科检查，最后切换该科的活动版本指针。切换后继续抽验，失败时只在指针仍指向刚发布的版本时尝试恢复，避免覆盖别人的后续发布。
 
-## 主动制造一次失败
+## 从本机快照开始
 
 ```sh
-python -B -m unittest -v tests.unit.test_release
+python -B -m unittest discover -s tests -p "test_publisher.py"
+npm run test:ui
 ```
 
-该演练使用替身存储和数据库，断言变化文件、清单、旧快照与旧指针。看到 OK 只表示本机逻辑通过。正式操作在管理电脑先备份，再运行回滚工具。
+第一项在内存中模拟存储，检查同一批文件不会重复上传，且能按版本读取新旧快照。浏览器演练包含更新和回滚。两者都不能代替真实环境的灾备验证。正式操作先备份，再运行下面的命令，选择 3，核对科目和目标版本。
 
 ```powershell
-python -m tools.admin.manage_books --rollback
+.\start.ps1 11
 ```
 
 ## 恢复后要查三处
 
-1. 从 `.private/reports` 核对科目、旧版本、新版本及恢复状态。
+1. 从 外部配置目录的 `reports` 核对科目、旧版本、新版本及恢复状态。
 2. 旧链接进入学习页面，抽查图片、解析、收藏和导出。再用新浏览器确认仍要求授权。
 3. 指针不一致或旧版也不可读时，暂停分发，单独核对当前版本和备份。授权备份不能代替课程快照。
 
 公开站则回退引入错误的 Git 提交，重新通过构建后发布。Drop 恢复时用同一资源 ID 和上次安全的入口包。
 
-[查看实现 · tests/unit/test_release.py](../../tests/unit/test_release.py) · [全部章节](../README.md)
+[查看实现 · tests/test_course.py](../../tests/test_course.py) · [全部章节](../README.md)

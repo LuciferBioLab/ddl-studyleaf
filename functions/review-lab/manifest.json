@@ -1,0 +1,14 @@
+{
+  "prefix": "sample-v1",
+  "files": {
+    "im/index.html": "b4c74c36098b8ac86173b3f3ed986b7d79fe191863c8f1eb0a2ce60aab12c847",
+    "im/text/1.js": "882ea3e40200277cb002ff67d6317484256a68cd3f1979a63f779edbc9c24934",
+    "im/pages/demo.png": "5d800683ca268904a01c9892b54776c59679d9e3aca014c706ba65d4a1010116",
+    "gyn/index.html": "b9d2b4ec629e0d475da63b16307f4ea2acf1ab752cdd47de7d01c8e5d985987c",
+    "gyn/text/1.js": "eecfd4e5107fe9951b2c96ca4d1ec04cdb2e0fb4a2b73304463f043ea5de13cf",
+    "gyn/pages/demo.png": "d57dca21b2529443b280038ddb27e94322864efcb8821a5fa5d7294a74ffa284",
+    "gyn2/index.html": "a603340d56ac7f82eceb0de549bdcdf40a6269ecbbd2ad90dea9923471f6bdaf",
+    "gyn2/text/1.js": "554369daf9fc5af73cdc83f434d404b0b100cee3c49986278c3f9da3792e9f12",
+    "gyn2/pages/demo.png": "d57dca21b2529443b280038ddb27e94322864efcb8821a5fa5d7294a74ffa284"
+  }
+}

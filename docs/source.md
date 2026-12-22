@@ -1,5 +1,7 @@
 # 项目来源、版本与复现边界
 
+> 初版教程（v0.1）。新版操作和命令以仓库首页及新版运维手册为准。
+
 [首页](../README.md) · [开发复盘](retrospective.md) · [公开范围](public-scope.md) · [验证手册](testing.md)
 
 ## 从哪里开始
@@ -34,7 +36,8 @@ npm run test:study
 npm run test:ui
 npm run test:campus
 python -B -m unittest discover -s tests -p "test_*.py"
-python -B -m tests.browser.entry_progress
+npm run build
+npm run test:docs
 ```
 
 如果拿到的是完整 Git 仓库，还可以查看两版之间的差异。

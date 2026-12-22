@@ -23,13 +23,14 @@ const totalGB = firstMB * (1 + repeats * (1 - cacheableRatio * hitRate)) / 1000
 ```python
 def check():
     s=verify()
-    if (s['summary']['totalCredits']!=3000 or s['summary']['totalCreditsValue']>2400 or s['summary']['totalReportValue']!=0):
+    cap=PLAN_CREDITS[s['type']]
+    if (s['summary']['totalCredits']!=cap or s['summary']['totalCreditsValue']>cap*0.8 or s['summary']['totalReportValue']!=0):
         raise RuntimeError('余量不足或计费记录需要检查，已停止。')
     return s
 ```
 
-当时工具要求总额为 3,000 点，已用超过 2,400 点或报告金额非零就停止相应发布操作。这不会自动关闭正在运行的云服务。账单有延迟，到期前检查实际控制台，设置告警。`python -m tools.shared.cloud` 只读查询，直接运行数据库模块则会写用量快照。
+工具从当前套餐读取预设额度。用量超过 80%、套餐总额变化或计费报告非零，就停止相关发布操作。以旧体验套餐 3,000 点为例，80% 为 2,400 点。此检查不会关闭运行中的云服务，账单也可能延迟。菜单 14 用于只读检查，定期核实平台的告警和到期状态。
 
 [腾讯云开发](https://cloud.tencent.com/product/tcb)和[贝锐托管说明](https://service.oray.com/question/57314.html)提供产品入口。没有使用你的真实账单，未将任何示例单价或历史套餐视为当前免费承诺。
 
-[查看实现 · deploy/cloudbase/database.py](../../deploy/cloudbase/database.py) · [全部章节](../README.md)
+[查看实现 · tools/database.py](../../tools/database.py) · [全部章节](../README.md)

@@ -1,31 +1,26 @@
 # 云函数怎样把私有文件交给正确的人
 
-浏览器从同一 HTTPS 来源请求课程、脚本和插图。函数检查科目、设备、会话、有效期和撤销状态，再按当前版本读取私有对象。把存储桶改成公共可读会破坏这一条路径。
+浏览器向同一 HTTPS 来源请求课程、脚本和插图。服务先验证课程范围、设备、状态和有效期，再读私有对象。直接开放存储桶会破坏这条访问路径。
 
-## 准备服务凭据和依赖
+## 密钥与新环境
 
-只在已完成第 13 章的 Windows 隔离环境执行。第一条在本机用当前 Windows 账户保护主密钥。第二条会在云端创建一次性流程使用的测试服务凭据，已有凭据时停下核对。留存吊销和过期处理方案。
-
-```powershell
-python -m tools.shared.vault
-python -m deploy.cloudbase.deploy rotate-test-key
-New-Item -ItemType Directory -Force -Path .private/sdk | Out-Null
-Copy-Item backend/functions/review-lab/package*.json .private/sdk/
-npm ci --prefix .private/sdk --ignore-scripts --no-fund --no-audit
-```
-
-## 逐项部署
-
-先检查 `review-lab-private` 私有策略。依次执行，每一步成功后再继续。最后一步仅适用于网关尚无路由且学习来源匹配默认域名的测试环境。
+**已有服务先阅读[恢复手册](../restore.md)**。仅对全新的隔离环境，在 03 → N 创建主管密钥，随后 13 → E 加密导出并离线保管。服务端 API Key 与主管密钥用途不同，按[云端手册](../cloud.md)在仓库外提供。
 
 ```powershell
-python -m deploy.cloudbase.deploy fixtures
-python -m deploy.cloudbase.deploy create
-python -m deploy.cloudbase.deploy route
+.\start.ps1 03
+.\start.ps1 13
+.\start.ps1 12
 ```
 
-上传的是六个合成文件。函数为 `review-lab`，路由为 `/review-lab`。检查函数配置中三个运行时变量已经解析，不打印值。已有路由时手工核对网关，切勿强行覆盖。已有函数升级才用 `update`。更新课程走第 21 章。
+## 分清四类操作
 
-首次测试用无痕窗口，确认匿名拿不到课程文件，输入测试码后才能看到插图。检查网关重写客户端来源头、HTTPS、Secure Cookie、同源 POST 策略和默认域名限制。
+| 菜单 12 | 用途 |
+|---|---|
+| F | 空环境放入演示图卡 |
+| C | 初次创建 HTTP 云函数 |
+| R | 空网关添加路由。有现成路由时先核对，不能强制覆盖 |
+| U | 更新已有函数代码，不自动迁移数据库或替换密钥 |
 
-[查看实现 · deploy/cloudbase/deploy.py](../../deploy/cloudbase/deploy.py) · [全部章节](../README.md)
+每步单独运行，核对上一条的结果。首次部署先确认匿名读不到受限资料，正确激活后能看到插图，冻结后复访会被拒。检查网关覆盖客户端的来源头，配置同源请求及 HTTPS。仅改题时使用第 21 章的菜单 11。
+
+[查看实现 · tools/deploy.py](../../tools/deploy.py) · [全部章节](../README.md)

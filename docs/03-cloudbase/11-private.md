@@ -15,16 +15,18 @@
 最终，公开托管只保留入口和旧进度导出按钮。原网页和所有配套文件放入私有存储。浏览器请求每一份受保护文件时，由服务端判断科目、会话、设备、期限和当前状态。`read.html` 不进入发布清单，旧入口也不能再提供它。这些文件数是**原工程**统计，开源仓库没有打包任何真实课程。
 
 **如果重做**：第一小时先做一次匿名响应检查、一个带插图的授权闭环、一条完整的旧进度迁移路径。不要先花时间画管理台，再发现托管层没有保护能力。
+
 ## 用合成课程检查交付边界
 
-在项目根目录启动 `npm start`。另开一个终端，对本机演示请求一张没有会话的插图。
+在项目根目录启动 `npm start`。服务使用随机端口。另开一个 PowerShell 终端，对本机演示请求一张没有会话的插图。
 
-```sh
-curl -i http://127.0.0.1:4173/review-lab/book/im/pages/demo.png
+```powershell
+$student = Read-Host '粘贴当前终端给出的本机学生入口（以 / 结尾）'
+curl.exe -s -o NUL -w "%{http_code}" ($student + 'book/im/pages/demo.png')
 ```
 
 请求应被拒绝，响应不能包含图片正文。再按终端提示激活，浏览器中能看到图。单看页面有没有密码框无法证明文件受到保护。授权用户已经看过的内容也无法远程收回。
 
 ![本机合成课程的激活界面](../assets/gate.png)
 
-[查看实现 · backend/functions/review-lab/index.js](../../backend/functions/review-lab/index.js) · [全部章节](../README.md)
+[查看实现 · functions/review-lab/index.js](../../functions/review-lab/index.js) · [全部章节](../README.md)

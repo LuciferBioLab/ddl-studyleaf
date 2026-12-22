@@ -11,7 +11,7 @@ async function run(engine, prefix) {
   const root = 'http://127.0.0.1:' + http.address().port + prefix;
   let b;
   try {
-    b = await engine.launch();
+    b = await engine.launch(engine===chromium?{executablePath:process.env.REVIEW_CHROMIUM||undefined}:{});
     const p = await b.newPage();
     p.setDefaultTimeout(6000);
     const errors = [];
@@ -79,7 +79,10 @@ async function run(engine, prefix) {
     assert.match(await p.innerText('#calc output'), /3\.22 GB/);
     await p.fill('input[name=hit]', '0');
     assert.match(await p.innerText('#calc output'), /8\.40 GB/);
-    assert.equal(await p.locator('article').count(), 35);
+    assert.equal(await p.locator('article').count(), 40);
+    for (const id of ['start', 'cloud', 'restore', 'support']) {
+      assert.equal(await p.locator('article#ref-' + id).count(), 1);
+    }
     assert(
       await p.evaluate(() =>
         [...document.querySelectorAll('img[src]')].every((i) => i.naturalWidth > 0),

@@ -23,7 +23,7 @@ for (const { id, path: src, source } of nav) {
     for (const [, lang, code] of doc.matchAll(/```(\w+)\n([\s\S]*?)\n```/g)) {
       if (!['python', 'sql', 'js', 'html'].includes(lang) || (id === 'budget' && lang === 'js'))
         continue;
-      const origin = lang === 'sql' ? 'backend/database/02-api.sql' : source;
+      const origin = lang === 'sql' ? 'db/02-api.sql' : source;
       assert(read(origin).includes(code.trim()), src + ' 与 ' + origin + ' 不一致');
     }
   }
@@ -65,9 +65,10 @@ const allowed = new Set([
     'gate.png',
     'lesson.png',
     'cover.png',
+    'activation.png',
   ].map((n) => 'assets/' + n),
   ...nav.map((e) => 'guide/' + e.id + '/index.html'),
-  ...'study html publish retrospective architecture deployment operations materials testing source public-scope'
+  ...'study html publish retrospective architecture deployment operations materials testing source public-scope start restore cloud support historical'
     .split(' ')
     .map((n) => 'guide/ref-' + n + '/index.html'),
 ]);
@@ -76,8 +77,10 @@ assert.deepEqual(new Set(publicFiles.map((f) => f.slice(5))), allowed);
 for (const f of publicFiles) {
   if (!/\.(js|html)$/.test(f)) continue;
   const s = read(f);
+  const decoded = s.replace(/data:(?:image\/(?:png|webp)|text\/html);base64,([A-Za-z0-9+/]+=*)/g,
+    (_, encoded) => Buffer.from(encoded, 'base64').toString('latin1'));
   assert(
-    !/AKID[A-Za-z0-9]{32}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_\w{36}|github_pat_\w{60}/.test(s),
+    !/AKID[A-Za-z0-9]{32}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_\w{36}|github_pat_\w{60}/.test(decoded),
     '疑似密钥 ' + f,
   );
   if (f.endsWith('.html')) {

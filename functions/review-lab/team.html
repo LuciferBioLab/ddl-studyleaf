@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>协管员管理 · DDL StudyLeaf</title>
+<style>/*UI*/
+.shell{max-width:1020px}.title{margin:38px 0 22px}.title h1{margin:0}.brand i{width:32px;height:32px;display:grid;place-items:center;background:var(--green);color:white;border-radius:10px;font:700 1.1rem system-ui}.brand i svg{width:22px;height:22px;color:white}
+#roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#roster article{display:flex;flex-direction:column;min-width:0;margin:0;overflow-wrap:anywhere}.identity{display:flex;align-items:center;gap:12px;flex:1;min-width:0}.identity h2{min-width:0}.avatar{display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:13px;background:var(--mint);color:var(--green);font-weight:700}.paused{background:#f1f1ef;color:#6c6e70}.privileges{flex:1;margin:12px 0}.privileges span{display:inline-block;margin:3px 6px 0 0;padding:3px 9px;background:#f3f6f4;border-radius:6px;font-size:.84rem;color:#355753}
+article .actions{padding-top:14px;border-top:1px solid var(--line);margin-top:12px}article .actions button{min-height:40px;padding:7px 12px}.actions button.danger{margin-left:auto}.primary:before{font-size:1.15em}.role{color:var(--green);font-weight:600}.empty{padding:32px 12px;text-align:center;grid-column:1/-1}.empty h2{margin:6px 0}.empty p{max-width:28em;margin:6px auto}
+#editor,#delivery{border-color:#accfc5}fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}legend{font-weight:600;padding:0}input[type=checkbox]{flex:none;width:19px;height:19px;min-height:19px;margin:2px 0 0;accent-color:var(--green)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.choices label{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;padding:12px;color:var(--ink);font-size:.96rem}.choices label:has(input:checked){border-color:#56a395;background:#f0faf6}.choices small{display:block;margin-top:2px}.choices.limit{display:flex}.limit label{flex:1;align-items:center}#quotaWrap{max-width:340px;margin-top:12px}.grid label{min-width:0}input:disabled{color:var(--dim);background:#f3f6f4}textarea{font-size:.94rem;resize:none;overflow-wrap:anywhere}#delivery .group{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}#delivery label{min-width:0}#delivery .group input{font-size:.9rem}.log{display:grid;grid-template-columns:150px minmax(78px,1fr) minmax(74px,1fr) minmax(105px,1fr);gap:8px;align-items:center;border-top:1px solid var(--line);padding:12px 0;font-size:.9rem;overflow-wrap:anywhere}.log time{color:var(--dim);font-size:.8rem}.log code{font-size:.84rem}.section{margin-top:32px}.log b{font-weight:600}.small{overflow-wrap:anywhere}h2>span{margin-left:6px}#locked{text-align:center;padding:42px}
+@media(max-width:720px){#roster,.choices,.grid{grid-template-columns:1fr}.log{grid-template-columns:minmax(118px,1fr) minmax(110px,1fr);gap:4px}.title{margin-top:20px}.brand i{display:none}.actions button.danger{margin-left:0}.title button{padding:9px 12px}.limit label{padding:9px}.small{font-size:.84rem}#delivery .group{display:block}#delivery button{margin-top:8px}.brand{font-size:.97rem}article .actions{gap:6px}article .actions button{font-size:.85rem;padding:7px 9px}.choices.limit{flex-wrap:wrap}input[type=date]{min-width:0;max-width:100%;display:block}}
+</style></head><body><main class="shell">
+<header><div class="brand"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></i>DDL StudyLeaf <span class="tag">主管</span></div><div class="row"><a class="small" href="/review-lab/admin">返回授权管理</a><button id="bye" hidden>安全退出</button></div></header>
+<div role="status" class="notice" id="message"></div>
+<section id="locked" class="card" hidden><h2>仅主管可管理协管员</h2><p>请先用本机工具登录原管理后台。</p><a class="btn primary" href="/review-lab/admin">前往登录</a></section>
+<section id="desk" hidden>
+<div class="row split title"><div><p class="eyebrow">权限管理</p><h1>协管员管理</h1></div><button class="primary" id="add">＋ 添加协管员</button></div>
+<form class="card" id="editor" hidden autocomplete="off">
+<div class="row split"><h2 id="editTitle">新增协管员</h2><button id="cancel" type="button">取消</button></div>
+<div class="grid"><label>账号名称（1–24 字，区分大小写）<input id="account" maxlength="24" placeholder="例如：值班小林" required></label><label>协管有效至（北京时间，当日结束）<input type="date" id="expires" required></label></div>
+<fieldset><legend>负责科目</legend><div class="choices limit"><label><input name="subject" value="im" id="im" type="checkbox">内科学</label><label><input name="subject" value="gyn" id="gyn" type="checkbox">妇产科学</label><label><input name="subject" value="gyn2" id="gyn2" type="checkbox">妇科2</label><!--SUBJECT_CHECKS--></div></fieldset>
+<fieldset><legend>额外权限</legend><p class="small">默认只能凭编号或激活码查询单条记录，不显示学生姓名。多科码始终由你管理。</p>
+<div class="choices">
+<label><input type="checkbox" id="issue" name="right" value="issue"><span>发放新码<small>每次 1 个，固定 3 个浏览器名额。</small></span></label>
+<label><input type="checkbox" id="reveal" name="right" value="reveal"><span>查看原码<small>可查看本科目单条记录的完整激活码。</small></span></label>
+<label><input type="checkbox" id="freeze" name="right" value="freeze"><span>冻结与解冻<small>冻结使学生退出，解冻后需重填姓名。</small></span></label>
+<label><input type="checkbox" id="unbind" name="right" value="unbind"><span>解绑与重置<small>可查看绑定设备，按原规则扣换绑次数。</small></span></label>
+<label><input type="checkbox" id="extend" name="right" value="extend"><span>延长有效期<small>不能缩短期限，也不能改为永久。</small></span></label>
+</div></fieldset>
+<label id="quotaWrap" hidden>累计发码上限（1–500，含已发数量）<input id="quota" type="number" inputmode="numeric" min="1" max="500" value="1" disabled></label>
+<p class="small">发码和延期不能超过协管到期日。停用账号不会撤回已发的学生码。修改权限会让该账号重新登录。</p>
+<div class="actions"><button class="primary" id="save">创建账号并生成登录码</button></div></form>
+<section class="card" id="delivery" hidden><p class="eyebrow">仅此一次显示 · 2 分钟后清屏</p><h2 id="deliveryTitle"></h2><p>登录码可以反复使用，直至重置、停用或到期。请私下交给本人，建议与网址分开发送。</p>
+<div class="group"><label>协管入口<input readonly id="entry"></label><button id="copyEntry">复制网址</button></div>
+<div class="group"><label>专用登录码<textarea readonly id="credential" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></label><button id="copyKey">复制登录码</button></div>
+<div class="actions"><button id="forget" class="primary">已保存，清空显示</button></div></section>
+<div class="row split section"><h2>协管账号 <span class="badge" id="count"></span></h2><button type="button" id="reload">刷新</button></div>
+<p class="small">只有你能更改权限、重置登录码或停用账号。停用后，该协管员的所有登录立即失效。</p>
+<div id="roster"></div>
+<section class="card section"><div class="row split"><h2>操作记录</h2><span class="small">最近 60 条 · 北京时间</span></div><p class="small">记录账号操作、成功登录和授权处理，不记录登录码、学生姓名或完整激活码。</p><div id="events"></div></section>
+</section></main>
+<script nonce="%%NONCE%%">
+'use strict';
+/*ASSIST_UI*/
+const endpoint='/review-lab/api/admin/';
+const labels={create:'创建账号',disable:'停用账号',rotate:'重置登录码',update:'调整权限',login:'协管登录',find:'查询',freeze:'冻结',unfreeze:'解冻',reset:'重置绑定',issue:'发码',reveal:'查看原码',extend:'延长有效期',unbind:'解绑'};
+let editing=null,keyTimer;
+function forget(){clearTimeout(keyTimer);$('credential').value='';$('entry').value='';$('deliveryTitle').textContent='';$('delivery').hidden=true}
+function closeEditor(){editing=null;$('editor').reset();$('account').disabled=false;$('editor').hidden=true;quota()}
+function wipe(){forget();closeEditor();$('roster').replaceChildren();$('events').replaceChildren();$('count').textContent=''}
+function quota(){const on=$('issue').checked;$('quotaWrap').hidden=!on;$('quota').disabled=!on;$('quota').required=on}
+$('issue').onchange=quota;
+function focusPanel(el){el.scrollIntoView({block:'start'});window.scrollBy(0,-16)}
+function ready(){if(!$('delivery').hidden&&!confirm('专用登录码仅显示一次，确定已保存并清空显示？'))return false;forget();return true}
+function edit(m){
+ if(!ready())return;closeEditor();editing=m;$('editor').hidden=false;
+ $('editTitle').textContent=m?'编辑协管权限':'新增协管员';$('account').value=m?.name||'';$('account').disabled=!!m;
+ $('expires').min=today();$('expires').max=isoDate(Date.now()+365*86400000);
+ $('expires').value=m&&Date.parse(m.expires)>Date.now()?isoDate(m.expires):isoDate(Date.now()+6*86400000);
+ for(const el of document.querySelectorAll('[name=subject]'))el.checked=!!m?.subjects.includes(el.value);
+ for(const el of document.querySelectorAll('[name=right]'))el.checked=!!m?.rights.includes(el.value);
+ $('quota').value=Math.max(1,m?.quota||0,m?.issued||0);quota();
+ $('save').textContent=m?'保存权限':'创建账号并生成登录码';focusPanel($('editor'));if(!m)$('account').focus();
+}
+const ref=m=>({id:m.id,revision:m.revision});
+function display(r){
+ forget();$('delivery').hidden=false;$('entry').value=location.origin+'/review-lab/assist';$('credential').value=r.secret;
+ $('deliveryTitle').textContent='账号：'+r.member.name;keyTimer=setTimeout(forget,120000);focusPanel($('delivery'));
+}
+async function change(op,data){
+ const r=await api('team_'+op,data);closeEditor();forget();if(r.secret)display(r);
+ message(labels[op]+'成功。'+(op==='disable'?'该账号已退出。':op==='update'?'原登录已失效。':''));await load();
+}
+function render(m){
+ const box=node('article',undefined,'card'),head=node('div',undefined,'row split'),who=node('div',undefined,'identity');
+ who.append(node('span',Array.from(m.name)[0],'avatar'),node('h2',m.name));const expired=Date.parse(m.expires)<=Date.now();
+ head.append(who,node('span',!m.enabled?'已停用':expired?'已到期':'已启用',m.enabled&&!expired?'badge':'badge paused'));
+ const rights=node('div',undefined,'privileges');for(const label of (m.rights.length?m.rights.map(r=>grants[r]):['仅单条查询']))rights.append(node('span',label));
+ const actions=node('div',undefined,'actions');actions.append(button('编辑权限','edit',()=>edit(m),'soft'));
+ if(!expired)actions.append(button(m.enabled?'重置登录码':'重新启用','rotate',async()=>{
+   if(!confirm(`为「${m.name}」${m.enabled?'重置登录码':'重新启用并发放新登录码'}？旧码和现有登录将失效。`)||!ready())return;await change('rotate',ref(m));
+ }));
+ if(m.enabled)actions.append(button('停用','disable',async()=>{
+   if(confirm(`立即停用「${m.name}」？协管登录将失效，已发的学生码不受影响。`))await change('disable',ref(m));
+ },'danger'));
+ box.append(head,node('p',words(m.subjects,courses),'role'),rights,node('div',`有效至 ${isoDate(m.expires)}　·　已发 ${m.issued}${m.quota?' / '+m.quota:''} 个`,'small'));
+ if(expired)box.append(node('small','请先编辑到期日，再点「重新启用」获取新登录码。'));
+ box.append(actions);return box;
+}
+async function load(){
+ const r=await api('team_list');unlock(r.ttl);$('count').textContent=r.members.length;
+ const empty=node('div',undefined,'card empty');empty.append(node('h2','还没有协管员'),node('p','为每位协管员创建独立账号，按科目分配权限。无需分享你的主管口令。'));
+ $('roster').replaceChildren(...(r.members.length?r.members.map(render):[empty]));
+ $('events').replaceChildren(...r.events.map(x=>{const row=node('div',undefined,'log');row.append(node('time',fmt(x.at)),node('b',x.name),node('span',labels[x.action]||x.action),node('code',x.card||'—'));return row}));
+ if(!r.events.length)$('events').append(node('span','暂无记录','small'));
+}
+bind('add',()=>edit(null));bind('cancel',closeEditor);bind('reload',load);bind('copyEntry',()=>copyText($('entry')));bind('copyKey',()=>copyText($('credential')));bind('forget',forget);
+bind('editor',async()=>{
+ const selected=n=>Array.from(document.querySelectorAll(`[name=${n}]:checked`),el=>el.value);
+ const subjects=selected('subject'),rights=selected('right'),expires=deadline($('expires').value),quota=$('issue').checked?Number($('quota').value):0;
+ if(!subjects.length)throw Error('请至少选择一个负责科目。');
+ if(!/^[\p{Script=Han}a-zA-Z0-9_-]{1,24}$/u.test($('account').value.trim()))throw Error('账号仅支持中文、英文字母、数字、下划线或短横线。');
+ const name=$('account').value.trim();
+ if(!confirm(`确认${editing?'修改':'创建'}「${name}」？\n${words(subjects,courses)} · ${words(rights,grants)||'仅单条查询'}${quota?'（累计上限 '+quota+' 个）':''}\n有效至 ${$('expires').value}${editing?'。旧登录将失效。':''}`))return;
+ await change(editing?'update':'create',{subjects,rights,expires,quota,...(editing?ref(editing):{name})});
+});
+init();
+</script></body></html>

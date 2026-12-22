@@ -4,7 +4,7 @@
 
 ## 首次启用
 
-仓库 Settings → Pages → Build and deployment 选择 GitHub Actions。Fork 还要在 Actions 中启用工作流。检查默认分支为 main。首次也可以在 Actions 手动运行发布流程。
+仓库 Settings → Pages → Build and deployment 选择 GitHub Actions。Fork 还要在 Actions 中启用工作流。检查默认分支为 main。启用后可以在 Actions 手动运行发布流程。未启用时，工作流仍会构建并提示“已构建但未发布”，发布任务会跳过。请以部署记录及实际访问结果为准。
 
 ```yaml
 on:

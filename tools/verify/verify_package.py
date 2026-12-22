@@ -26,7 +26,7 @@ def check():
             raw=raw.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
         if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError('内容有变：'+name)
         seen.add(name)
-    if not {'README.md','package.json','apps/demo/server.cjs','LICENSE','tools/verify/verify_package.py'}<=seen:
+    if not {'README.md','package.json','examples/local.cjs','LICENSE','tools/verify/verify_package.py'}<=seen:
         raise ValueError('清单不完整')
     print('已核对',len(seen),'个文件，清单外文件不在核对范围内。')
 

@@ -1,0 +1,8 @@
+{
+  "name": "review-lab-function",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@cloudbase/node-sdk": "4.2.3"
+  }
+}
